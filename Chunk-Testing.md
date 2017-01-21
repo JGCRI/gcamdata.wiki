@@ -1,4 +1,4 @@
-The new GCAM Data System includes extensive and automatic [testing](https://en.wikipedia.org/wiki/Unit_testing) of its [[Code Chunks]]. This occurs a number of different times and places:
+The new GCAM Data System includes extensive and automatic [testing](https://en.wikipedia.org/wiki/Unit_testing) of its [[Chunks]]. This occurs a number of different times and places:
 
 **The [[data system driver|Driver]]** tests chunks as it runs them, verifying that:
 * Each data product is produced by one and only one chunk.
