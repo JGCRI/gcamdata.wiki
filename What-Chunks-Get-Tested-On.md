@@ -18,6 +18,6 @@ The new GCAM Data System includes extensive and automatic [testing](https://en.w
 You can invoke all the tests on your machine, _before_ [[submitting a PR|Submitting a Pull Request]]:
 * The driver is run from the command line, e.g. `driver()`.
 * The testing suite is started using shift-command-T (in RStudio) or during R CMD CHECK.
-* Additional tests are run when you check the gcamdata package (shift-command-E).
+* Additional tests are run when you check the `gcamdata` package (shift-command-E).
 
 Our "continuous integration" [service](https://travis-ci.org/bpbond/gcamdata) builds and tests every pull request. In addition to the above tests, it runs a wide range of tests using R CMD CHECK, many of which are listed [here](http://r-pkgs.had.co.nz/check.html).
