@@ -4,7 +4,7 @@ Most importantly:
 * Use `<-` for assignment, not `=`.
 * Operators _do_ get spacing, parentheses do _not_: `if (x + 1) print("yes")`
 * Use short, clear, and consistent variable names.
-* Clearly comment your code.
+* [[Clearly comment your code and data|Documentation]].
 
 ### Standard R packages
 
