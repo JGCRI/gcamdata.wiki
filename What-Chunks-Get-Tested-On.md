@@ -1,0 +1,23 @@
+The new GCAM Data System includes extensive and automatic [testing](https://en.wikipedia.org/wiki/Unit_testing) of its [[Code Chunks]]. This occurs a number of different times and places:
+
+**The [[data system driver|Driver]]** tests chunks as it runs them, verifying that:
+* Each data product is produced by one and only one chunk.
+* All required inputs are available.
+* Chunks need exactly what input data they promise.
+* Chunks return exactly what output data they promise.
+* There are no circular dependencies.
+
+**The testing framework** tests that chunks:
+* Correctly handle malformed input data.
+* Correctly respond to messages.
+* Use correctly-formatted globals.
+* Product outputs that are identical to the old (current) data system. This is discussed in more detail [[here|Output Verification]].
+
+## **No code is accepted into the new data system unless it passes all tests.**
+
+You can invoke all the tests on your machine, _before_ [[submitting a PR|Submitting a Pull Request]]:
+* The driver is run from the command line, e.g. `driver()`.
+* The testing suite is started using shift-command-T (in RStudio) or during R CMD CHECK.
+* Additional tests are run when you check the gcamdata package (shift-command-E).
+
+Our "continuous integration" [service](https://travis-ci.org/bpbond/gcamdata) builds and tests every pull request. In addition to the above tests, it runs a wide range of tests using R CMD CHECK, many of which are listed [here](http://r-pkgs.had.co.nz/check.html).
