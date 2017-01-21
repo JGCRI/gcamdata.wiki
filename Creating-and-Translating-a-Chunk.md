@@ -1,4 +1,4 @@
-Our aim is to work through the ~185 files in the original GCAM data system, translating them one by one. This will work as follows:
+Our aim is to work through the ~185 files in the original GCAM data system, translating them one by one. Assuming [[you are already set up|Getting Set Up]], this will work as follows:
 
 1. You are given a file to translate, and a new [issue](https://github.com/bpbond/gcamdata/issues) is opened and assigned to you. The issue title will be the name of the file in the original data system. **Please confirm (via a comment) that you accept.** Or...
 
