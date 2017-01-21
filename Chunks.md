@@ -4,5 +4,5 @@ In the new data system, a chunk will normally comprise a single function, but ma
 
 Chunks know how to respond to three messages sent by the [[driver|Driver]]:
 * `driver.DECLARE_INPUTS`: The chunk returns the names of its required inputs. See [[Chunk Inputs and Globals]].
-* `driver.DECLARE_OUTPUTS`: The chunk returns the names of the outputs it will produce.
+* `driver.DECLARE_OUTPUTS`: The chunk returns the names of the outputs it will produce. These names should match, 1-to-1, the outputs produced by each script in the original data system.
 * `driver.MAKE`: The chunk builds its data outputs and returns them.
