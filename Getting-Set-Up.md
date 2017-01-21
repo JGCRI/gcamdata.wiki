@@ -25,5 +25,10 @@ Go to https://github.com/bpbond/gcamdata and click the green "Clone or download"
 
 ### Open the RStudio project file and test
 
-### Clone the original GCAM data system repository.
+Open the `gcamdata`project file you just cloned and double-click the `gcamdata.Rproj` file. RStudio should open the project. Select the `Build->Build and Reload` menu item to build and load the `gcamdata` package into R. Then type 
+```R
+driver()
+```
+on the command line and watch the driver build the data system.
 
+### Clone the original GCAM data system repository.
