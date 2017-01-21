@@ -12,6 +12,8 @@ Our aim is to work through the ~185 files in the original GCAM data system, tran
 
 6. Define the chunk's outputs, which should be identical to what the file produced in the original data system.
 
-7. Translate (rewrite) the chunk into the new data system, following our common [[coding guidelines|Coding Guidelines and Style]]. See the page on [[Translation Tips]].
+7. Translate (rewrite) the chunk into the new data system, following our common [[coding guidelines|Coding Guidelines and Style]]. See the page on [[Translation Tips]]. At the end of this step, your chunk runs (is called by the `driver()`) and passes all [[tests|What Chunks Get Tested On]].
 
-8. At this point, your chunk runs (is called by the `driver()`) and passes all [[tests|What Chunks Get Tested On]]. Commit your work and open a Pull Request; go through testing and code review; and watch your work get merged into the package's main branch.
+8. Commit your work and open a Pull Request. This will initiate some automated tests, and trigger code review by at least two other people, who may request changes. Then watch your work get merged into the package's main branch.
+
+Update your local repo and go back to step 1!
