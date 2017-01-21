@@ -1,0 +1,29 @@
+
+
+### Install the GitHub desktop client
+
+This can be downloaded [here](https://desktop.github.com).
+
+### Install RStudio
+
+The easiest environment for most people to use; it can be downloaded [here](https://www.rstudio.com/products/rstudio/download/).
+
+### Install the `devtools` package
+```R
+install.packages("devtools")
+```
+
+### Install the `gcamdata` package
+```R
+devtools::install_github("bpbond/gcamdata")
+```
+This will automatically install all its code dependencies that you'll need, too.
+ 
+### Clone this repository to your computer
+
+Go to https://github.com/bpbond/gcamdata and click the green "Clone or download" button. This should open and then save the repository in the GitHub desktop client.
+
+### Open the RStudio project file and test
+
+### Clone the original GCAM data system repository.
+
