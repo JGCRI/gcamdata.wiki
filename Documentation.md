@@ -35,3 +35,15 @@ This provides the name of the object and a brief one-sentence summary; descripti
 
 
 ### Data documentation
+
+```R
+  # Convert to long form, filter to historical years, convert units
+  usda_gdp_mer %>%
+    ...
+    select(-Country) %>%
+    add_dscomments(c("Historical GDP downscaled to country (iso)",
+                     "Unit = million 1990 US dollars")) %>%
+    # flag that this dataset is in different form from original
+    add_dsflags(FLAG_LONG_FORM, FLAG_NO_XYEAR) ->
+    L100.gdp_mil90usd_ctry_Yh
+```
