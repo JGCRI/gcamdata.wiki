@@ -12,7 +12,7 @@ Our aim is to work through the ~185 files in the original GCAM data system, tran
 
 5. Edit the chunk (function) documentation - the Roxygen2 header at the top. This is important and is [[tested|Chunk Testing]] and reviewed! Describe, succinctly but clearly, what the chunk does.
 
-6. [[Define the chunk's inputs|Chunk Inputs]] and outputs. These are identical to what the file read in/produced in the original data system.
+6. [[Define the chunk's inputs|Chunk Inputs and Globals]] and outputs. These are identical to what the file read in/produced in the original data system.
 
 7. Translate (rewrite) the chunk into the new data system, following our common [[coding guidelines|Coding Guidelines and Style]]. See the page on [[Translation Tips]]. At the end of this step, your chunk runs (is called by the `driver()`) and passes all [[tests|Chunk Testing]].
 
