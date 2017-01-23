@@ -10,7 +10,7 @@ Our aim is to work through the ~185 files in the original GCAM data system, tran
 
 4. Put the template into an existing file, or, if necessary, create your own, following the existing naming scheme in the `R/` directory.
 
-5. Chunks' names must follow the following convention: "module_" + name of module (energy, emissions, etc.) + "_" + name of file in the original data system without the ".R" extension. (**This is required**, because it's how the [[Driver]] is able to automatically find chunks to run.) For example: `module_energy_LA113.MSW`.
+5. Chunks' names must follow the following convention: "module_" + _name of module_ (energy, emissions, etc.) + "_" + _name of file in the original data system_ (without the ".R" extension). For example: `module_energy_LA113.MSW`. **This is required**, because it's how the [[Driver]] is able to automatically find chunks to run.
 
 6. Edit the chunk (function) documentation - the Roxygen2 header at the top. This is important and is [[tested|Chunk Testing]] and reviewed! Describe, succinctly but clearly, what the chunk does.
 
