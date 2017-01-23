@@ -10,12 +10,14 @@ Our aim is to work through the ~185 files in the original GCAM data system, tran
 
 4. Put the template into an existing file, or, if necessary, create your own, following the existing naming scheme in the `R/` directory.
 
-5. Edit the chunk (function) documentation - the Roxygen2 header at the top. This is important and is [[tested|Chunk Testing]] and reviewed! Describe, succinctly but clearly, what the chunk does.
+5. Chunks' names must follow the following convention: "module_" + name of module (energy, emissions, etc.) + "_" + name of file in the original data system without the ".R" extension. (**This is required**, because it's how the [[Driver]] is able to automatically find chunks to run.) For example: `module_energy_LA113.MSW`.
 
-6. [[Define the chunk's inputs|Chunk Inputs and Globals]] and outputs. These are identical to what the file read in/produced in the original data system.
+6. Edit the chunk (function) documentation - the Roxygen2 header at the top. This is important and is [[tested|Chunk Testing]] and reviewed! Describe, succinctly but clearly, what the chunk does.
 
-7. Translate (rewrite) the chunk into the new data system, following our common [[coding guidelines|Coding Guidelines and Style]]. See the page on [[Translation Tips]]. At the end of this step, your chunk runs (is called by the `driver()`), passes all [[tests|Chunk Testing]], and produces [[well-documented|Documentation]] data.
+7. [[Define the chunk's inputs|Chunk Inputs and Globals]] and outputs. These are identical to what the file read in/produced in the original data system.
 
-7. Commit your work and open a Pull Request, referencing the issue number (step 1 above). This will initiate automated tests, and trigger code review by at least two other people, who may request changes. Then watch your work get merged into the package's main branch.
+8. Translate (rewrite) the chunk into the new data system, following our common [[coding guidelines|Coding Guidelines and Style]]. See the page on [[Translation Tips]]. At the end of this step, your chunk runs (is called by the `driver()`), passes all [[tests|Chunk Testing]], and produces [[well-documented|Documentation]] data.
+
+9. Commit your work and open a Pull Request with the name of the chunk, referencing the issue number (step 1 above). This will initiate automated tests, and trigger code review by at least two other people, who may request changes. Then watch your work get merged into the package's main branch.
 
 Update your local repo and go back to step 1!
