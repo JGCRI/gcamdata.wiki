@@ -1,4 +1,4 @@
-In generally, we follow [Hadley Wickham's R style guide](http://adv-r.had.co.nz/Style.html).
+Generally, we follow [Hadley Wickham's R style guide](http://adv-r.had.co.nz/Style.html).
 
 Most importantly:
 * Use `<-` for assignment, not `=`.
