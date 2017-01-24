@@ -6,7 +6,7 @@ Our aim is to work through the ~185 files in the original GCAM data system, tran
 
 3. Create a Git branch using the [command line](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) or GitHub client. 
 
-4. [[Translate the chunk|Workflow - translation]].
+4. [[Translate the chunk|`Translation`]].
 
 5. [[Test your code|Chunk Testing]].
 
