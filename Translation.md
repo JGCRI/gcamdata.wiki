@@ -12,6 +12,6 @@ Steps:
 
 6. Translate (rewrite) the chunk into the new data system, following our common [[coding guidelines|Coding Guidelines and Style]]. See the page on [[Debugging Tips]]. 
 
-7. Look for bugs, weaknesses, and efficiencies to be gained in the code. These should all be documented in the [[issues system|Using Issues Effectively]].
+7. Look for bugs, weaknesses, and efficiencies to be gained in the code. These should all be documented in the [[issues system|Issues]].
 
 7. At this point, your chunk runs (is called by the `driver()`), passes all [[tests|Chunk Testing]], and produces [[well-documented|Documentation]] data.
