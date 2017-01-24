@@ -8,6 +8,8 @@ Our aim is to work through the ~185 files in the original GCAM data system, tran
 
 4. [[Translate the chunk|Workflow - translation]].
 
-9. Commit your work and open a Pull Request with the name of the chunk, referencing the issue number (step 1 above). This will initiate automated tests, and trigger code review by at least two other people, who may request changes. Then watch your work get merged into the package's main branch.
+5. [[Test your code|Chunk Testing]].
 
-Update your local repo and go back to step 1!
+6. Commit your work and open a Pull Request with the name of the chunk, referencing the issue number (step 1 above). This will initiate automated tests, and trigger code review by at least two other people, who may request changes. Then watch your work get merged into the package's main branch.
+
+Switch back to `master`; delete the old branch; update your local repo; and go back to step 1!
