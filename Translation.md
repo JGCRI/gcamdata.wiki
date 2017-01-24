@@ -10,6 +10,6 @@ Steps:
 
 5. [[Define the chunk's inputs|Chunk Inputs and Globals]] and outputs. These are identical to what the file read in/produced in the original data system.
 
-6. Translate (rewrite) the chunk into the new data system, following our common [[coding guidelines|Coding Guidelines and Style]]. See the page on [[Translation Tips]]. 
+6. Translate (rewrite) the chunk into the new data system, following our common [[coding guidelines|Coding Guidelines and Style]]. See the page on [[Debugging Tips]]. 
 
 7. At this point, your chunk runs (is called by the `driver()`), passes all [[tests|Chunk Testing]], and produces [[well-documented|Documentation]] data.
