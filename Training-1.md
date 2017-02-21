@@ -39,7 +39,9 @@ print(gapminder)
 gapminder %>% print
 gagminder %>% head
 gapminder %>% head(n=20)
-gapminder %>% print %>% summary    # what is non-piped equivalent?
+gapminder %>% 
+  print %>% 
+  summary    # what is non-piped equivalent?
 summary(print(gapminder))
 ```
 
@@ -96,7 +98,7 @@ gapminder %>% filter(country == "Egypt", year > 2000)
 
 ```R
 gapminder %>% dplyr::filter(country == "Egypt")
-stats::filter(Egypt$pop,rep(1/5, 5), sides=2)   # moving average
+stats::filter(Egypt$pop, rep(1/5, 5), sides=2)   # moving average
 ```
 
 ### select
@@ -119,7 +121,10 @@ There are lots of other cool ways to select columns--see `?select`.
 Let's focus on a single country's data for a bit. Write a pipeline that picks out Egypt data only, removes the `continent` and `country` columns, and assigns the result to a variable `Egypt`.
 
 ```R
-gapminder %>% filter(country == "Egypt") %>% select(-continent, -country) -> Egypt
+gapminder %>% 
+  filter(country == "Egypt") %>% 
+  select(-continent, -country) -> 
+  Egypt
 ```
 
 Put this into long format--where every row is a different observation. For this we use `tidyr::gather`, which asks: what's the data source? Name of variable column (i.e. that will get old names of columns)? Name of data column? And what columns to operate on?
@@ -127,11 +132,17 @@ Put this into long format--where every row is a different observation. For this 
 ```R
 library(tidyr)
 Egypt %>% gather(variable, value, lifeExp, pop, gdpPercap)
-Egypt %>% gather(variable, value, lifeExp, pop, gdpPercap) %>% print(n=50)
+Egypt %>% 
+  gather(variable, value, lifeExp, pop, gdpPercap) %>% 
+  print(n=50)
 
 Egypt %>% gather(variable, value, -year)
-Egypt %>% gather(variable, value, -year) %>% qplot(year, value, data=.)
-Egypt %>% gather(variable, value, -year) %>% qplot(year, value, data=., geom="line") + facet_wrap(~variable, scales="free")
+Egypt %>% 
+  gather(variable, value, -year) %>% 
+  qplot(year, value, data=.)
+Egypt %>% 
+  gather(variable, value, -year) %>% 
+  qplot(year, value, data=., geom="line") + facet_wrap(~variable, scales="free")
 
 # Experiment. Why do these do what they do?
 Egypt %>% gather(variable, value, lifeExp)
@@ -141,7 +152,9 @@ Egypt %>% gather(variable, value, -lifeExp)
 We can also spread our data out into a table form, like what you'd see in a spreadsheet, using `spread`:
 
 ```R
-Egypt %>% gather(variable, value, -year) %>% spread(year, value)
+Egypt %>% 
+  gather(variable, value, -year) %>% 
+  spread(year, value)
 ```
 
 `spread` is easy: it asks, what goes across the new column names? And what's the data column to use?
@@ -164,9 +177,13 @@ Try it.
 Make a table (years as columns) for the entire gapminder dataset.
 
 ```R
-gapminder %>% gather(variable, value, -country, -continent, -year) %>% spread(year, value)
+gapminder %>% 
+  gather(variable, value, -country, -continent, -year) %>% 
+  spread(year, value)
 
-gapminder %>% gather(variable, value, -year, -country, -continent) %>% qplot(year, value, data=., geom="line", color=continent, group=country) + facet_wrap(~variable, scales="free")
+gapminder %>% 
+  gather(variable, value, -year, -country, -continent) %>% 
+  qplot(year, value, data=., geom="line", color=continent, group=country) + facet_wrap(~variable, scales="free")
 ```
 
 ### Uniting, separating, mutating
@@ -175,8 +192,11 @@ These functions can be very useful.
 
 ```R
 gapminder %>% unite(coco, country, continent)
-gapminder %>% unite(coco, country, continent) %>% separate(coco, into = c("country", "continent"), sep="_", extra="merge")
+gapminder %>% 
+  unite(coco, country, continent) %>% 
+  separate(coco, into = c("country", "continent"), sep="_", extra="merge")
 gapminder %>% mutate(logpop = log(pop))
+gapminder %>% rename(population = pop)
 ```
 
 ## dplyr again
@@ -185,26 +205,59 @@ gapminder %>% mutate(logpop = log(pop))
 
 
 ```R
-gapminder %>% group_by(country) %>% summarise(max(pop))
-gapminder %>% group_by(country) %>% summarise(maxpop = max(pop))
+gapminder %>% 
+  group_by(country) %>% 
+  summarise(max(pop))
+gapminder %>% 
+  group_by(country) %>% 
+  summarise(maxpop = max(pop))
 
 ```
 
 We can apply a function to multiple columns, or multiple functions to a column (or both):
 
 ```R
-gapminder %>% select(-continent, -year) %>% group_by(country) %>% summarise_all(max)
-gapminder %>% select(country, pop) %>% group_by(country) %>% summarise_all(max)
-gapminder %>% group_by(country) %>% summarise_if(is.numeric, max)
+gapminder %>% 
+  select(-continent, -year) %>% 
+  group_by(country) %>% 
+  summarise_all(max)
+gapminder %>% 
+  select(country, pop) %>% 
+  group_by(country) %>% 
+  summarise_all(max)
+gapminder %>% 
+  group_by(country) %>% 
+  summarise_if(is.numeric, max)
 
-gapminder %>% select(country, pop) %>% group_by(country) %>% summarise_all(funs(min, max, mean))
-gapminder %>% select(-year) %>% group_by(country) %>% summarise_if(is.numeric, funs(min, max, mean))
+gapminder %>% 
+  select(country, pop) %>% 
+  group_by(country) %>% 
+  summarise_all(funs(min, max, mean))
+gapminder %>% 
+  select(-year) %>% 
+  group_by(country) %>% 
+  summarise_if(is.numeric, funs(min, max, mean))
+```
+
+Note that each `summarise` operation pops off one grouping level. This makes it easy to, for example, compute the mean population for each country and then the maximum of each mean by continent:
+
+```R
+gapminder %>%
+  group_by(continent, country) %>%
+  summarise(meanpop = mean(pop)) %>%
+  summarise(maxmeanpop = max(meanpop))
 ```
 
 PUT IT ALL TOGETHER! Have folks work this out step by step: we want to summarise min, mean, max for all numeric variables and end up with a table with min-mean-max as columns headers, and variable (gdpPercap, lifeExp, pop) as a column.
 
 ```R
-gapminder %>% select(-year) %>% group_by(country) %>% summarise_if(is.numeric, funs(min, max, mean)) %>% gather(variable, value, -country) %>% separate(variable, into=c("variable", "stat")) %>% spread(stat, value)
+gapminder %>% 
+  select(-year) %>% 
+  group_by(country) %>% 
+  summarise_if(is.numeric, funs(min, max, mean)) %>% 
+  gather(variable, value, -country) %>% 
+  separate(variable, into=c("variable", "stat")) %>% 
+  spread(stat, value)
 ```
 
 ### Joins
@@ -222,13 +275,20 @@ gapminder %>% mutate(continent = as.character(continent)) %>% left_join(mycontin
 What if the names don't match? We can use `tidyr::rename`, or explicitly tell `dplyr` the matching:
 
 ``` 
-mycontinents <- tibble(cont = c("Africa", "Americas", "Asia", "Europe", "Oceania", "Atlantis"), adjective = c("dry", "new", "big", "old", "wet", "imaginary"))
+mycontinents <- tibble(cont = c("Africa", "Americas", "Asia", "Europe", "Oceania", "Atlantis"), 
+  adjective = c("dry", "new", "big", "old", "wet", "imaginary"))
 
-gapminder %>% mutate(continent = as.character(continent)) %>% left_join(mycontinents)   # error!
+gapminder %>% 
+  mutate(continent = as.character(continent)) %>% 
+  left_join(mycontinents)   # error!
 
-gapminder %>% rename(cont = continent) %>% left_join(mycontinents)
+gapminder %>% 
+  rename(cont = continent) %>% 
+  left_join(mycontinents)
 
-gapminder %>% mutate(continent = as.character(continent)) %>% left_join(mycontinents, by = c("continent" = "cont"))
+gapminder %>% 
+  mutate(continent = as.character(continent)) %>% 
+  left_join(mycontinents, by = c("continent" = "cont"))
 
 ```
 
