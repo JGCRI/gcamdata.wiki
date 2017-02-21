@@ -186,7 +186,7 @@ gapminder %>%
   qplot(year, value, data=., geom="line", color=continent, group=country) + facet_wrap(~variable, scales="free")
 ```
 
-### Uniting, separating, mutating
+### Uniting, separating, mutating, and renaming
 
 These functions can be very useful.
 
