@@ -1,4 +1,7 @@
 
+### Open a GitHub account
+
+...if you don't have one already. You can open an account [here](https://github.com/join). Then email Ben, Kate, or Robert and ask to be added to the `dsr` team on JGCRI.
 
 ### Install the GitHub desktop client
 
