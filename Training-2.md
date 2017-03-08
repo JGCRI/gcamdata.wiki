@@ -29,7 +29,14 @@ Make a branch?
 
 ### 3. What's been set up for you
 
+* framework
+* inputs calls (but this has been done by a script, so check!)
+* comment-out code
+* sample output calls with a flag NO_CHECK attached to the data
+
 ### 4. What you have to do
+
+* Remove "_DISABLED" from chunk name. This means the driver will start to call this chunk.
 
 See Wiki pages on X, Y, and Z.
 
@@ -45,9 +52,11 @@ Driver() -> x
 my_chunk(x)
 step through new and old
 
+If it's a big chunk, make commits as you go.
+
 #### 5c. Outputs
 
-If it's a big chunk, make commits as you go.
+Think about form of output
 
 ### 6. Test your code
 
@@ -56,4 +65,3 @@ If it's a big chunk, make commits as you go.
 * Check package
 
 ### 7. Commit and sync (open a PR)
-
