@@ -37,6 +37,8 @@ See Wiki pages on X, Y, and Z.
 
 #### 5a. Inputs
 
+These should be set up for you, but this has been done by a script that might make mistakes. So we start by checking.
+
 #### 5b. Stepping through code
 
 Driver() -> x
