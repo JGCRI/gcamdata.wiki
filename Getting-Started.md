@@ -15,7 +15,7 @@ install.packages("devtools")
 
 ### Install the `gcamdata` package
 ```R
-devtools::install_github("bpbond/gcamdata")
+devtools::install_github("jgcri/gcamdata")
 ```
 This will automatically install all its code dependencies that you'll need, too.
  
