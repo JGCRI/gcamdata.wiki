@@ -16,12 +16,6 @@ The easiest environment for most people to use; it can be downloaded [here](http
 install.packages("devtools")
 ```
 
-### Install the `gcamdata` package
-```R
-devtools::install_github("jgcri/gcamdata")
-```
-This will automatically install all its code dependencies that you'll need, too.
- 
 ### Clone this repository to your computer
 
 Go to https://github.com/jgcri/gcamdata and click the green "Clone or download" button. This should open and then save the repository in the GitHub desktop client.
@@ -36,4 +30,4 @@ on the command line and watch the driver build the data system.
 
 ### Clone the original GCAM data system repository.
 
-TODO
+TODO (Ben still needs to set this up)
