@@ -9,7 +9,7 @@ This can be downloaded [here](https://desktop.github.com).
 
 ### Install RStudio
 
-The easiest environment for most people to use; it can be downloaded [here](https://www.rstudio.com/products/rstudio/download/).
+The easiest environment for most people to use; it can be downloaded [here](https://www.rstudio.com/products/rstudio/download/). If you already have R installed, it needs to be version 3.2 or higher.
 
 ### Install the `devtools` package
 ```R
