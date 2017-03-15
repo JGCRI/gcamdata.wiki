@@ -115,6 +115,8 @@ debug(gcamdata:::module_energy_LA112.U_DEMO)
 gcamdata:::module_energy_LA112.U_DEMO("MAKE", x)
 ```
 
+It's also easy to highlight sections in the old code and run them one at a time, then print out data structures etc.
+
 ### 10. Translate (incorrectly) third part of code
 
 - simple base -> tidyr/dplyr example
