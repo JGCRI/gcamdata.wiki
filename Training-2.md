@@ -143,9 +143,11 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
 
 Build, re-load, run the driver, and invoke tests...why are we still failing?
 
-### 11. Flags
+### 11. Flags, units, description
 
 TODO - shape of data output - have to remove FLAG_LONG_FORM
+
+While we're at it, let's fill in appropriate descriptions and units for this output.
 
 Hurray! We pass!
 
