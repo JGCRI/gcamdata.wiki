@@ -29,6 +29,6 @@ driver()
 ```
 on the command line and watch the driver build the data system.
 
-### Clone the original GCAM data system repository.
+### Clone the original GCAM data system repository
 
-TODO (Ben still needs to set this up)
+Go to https://github.com/JGCRI/gcam-data-system-OLD and click the green "Clone or download" button. This should open and then save the repository in the GitHub desktop client.
