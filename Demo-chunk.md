@@ -18,7 +18,13 @@ Search, or look through the list of pre-generated chunks.
 
 ## 4. Find and run the chunk in the old data system
 
-Search, or use the filename to locate the correct folder.
+Search, or use the filename to locate the correct folder. Our demo chunk is located in `energy-processing-code/level1/L112.U_DEMO.R`. Open it.
+
+To run the chunk follow these steps:
+* Change the Files pane to `energy-processing-code/` (i.e., go up one level)
+* Set the working directory to this (Session -> Set Working Directory -> To Files Pane Location)
+* Type `EMISSPROC_DIR <- getwd()` on the command line
+* Source the code
 
 ## 5. Enable and run the chunk in the new system
 
