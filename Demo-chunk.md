@@ -44,6 +44,14 @@ file must not exist yet in the new data system. To fix:
 
 Build and re-load, and run again. You'll hit another file-not-found error, which you can fix similarly.
 
+Once the chunk has all its file inputs, it will run but then hit another error:
+> Precursors 'precursor1precursor2etc' for 'L112.RsrcCurves_Mt_R_U_DEMO' aren't inputs - chunk module_energy_LA112.U 
+
+This is occurring because **every chunk output must have defined precursors from one or more of the chunk inputs**, and we haven't set any yet (the code skeleton we're working from doesn't fill in those names). Go up a few lines and for now change the relevant line to:
+```R
+      add_precursors("L113.RsrcCurves_EJ_R_MSW") %>%
+```
+
 ## 7. Translate first part of code
 
 ```R
