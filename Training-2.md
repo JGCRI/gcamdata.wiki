@@ -149,11 +149,11 @@ Build, re-load, run the driver, and invoke tests...why are we still failing?
 
 TODO - shape of data output - have to remove FLAG_LONG_FORM
 
-While we're at it, let's fill in appropriate descriptions and units for this output.
+While we're at it, let's fill in appropriate descriptions and units for this output, and **update the precursors** to correctly reflect the processing.
 
 Hurray! We pass!
 
-Make sure the code is has good [[Documentation]].
+Make sure the code has has good [[Documentation]].
 
 ### 11. Have an idea for a future improvement?
 
