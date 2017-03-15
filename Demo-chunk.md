@@ -6,7 +6,7 @@ This may be done for you when we go 'live', but for now, [open an issue](https:/
 
 ## 2. Update (sync) your `gcamdata` repository
 
-This ensures that you're up-to-date with any changes.
+This ensures that you're up-to-date with any changes. Ensure that the `gcamdata` package build, loads, and tests without any problem.
 
 ## 2. Open the RStudio project files for both the new and old data systems
 
