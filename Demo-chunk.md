@@ -2,6 +2,8 @@ The demo chunk is `DEMO_chunk_LA112.U.R`. Steps to translate it into new data sy
 
 ## 1. Open an issue
 
+This may be done for you when we go 'live', but for now, [open an issue](https://github.com/JGCRI/gcamdata/issues) titled "DEMO_chunk_LA112.U.R" and assign it yourself.
+
 ## 2. Update (sync) your `gcamdata` repository
 
 This ensures that you're up-to-date with any changes.
@@ -66,6 +68,17 @@ L112.RsrcCurves_Mt_R_U$DEMO_VALUE <- energy.DEMO_CONSTANT
 	reshape, a match, an aggregate
 
 ## 9. Find a mistake and fix it
+
+```R
+if(OLD_DATA_SYSTEM_BEHAVIOR) {
+  # put the incorrect translated code, that produces identical output, here
+} else {
+  # put your fixed code, that produces new output, here
+}
+```
+## 10. Have an idea for a future improvement?
+
+Open an issue.
 
 ## 10. Test
 
