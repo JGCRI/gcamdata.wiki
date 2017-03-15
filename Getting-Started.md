@@ -13,7 +13,8 @@ The easiest environment for most people to use; it can be downloaded [here](http
 
 ### Install required packages
 ```R
-install.packages(c("devtools", "dplyr", "tidyr", "readr", "testthat", "mockr", "assertthat"))
+install.packages(c("devtools", "dplyr", "tidyr", "readr", "testthat", "assertthat"))
+devtools::install_github("krlmlr/mockr")
 ```
 
 ### Clone this repository to your computer
