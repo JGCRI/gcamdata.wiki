@@ -116,9 +116,9 @@ Don't forget about our [[Coding Guidelines and Style]]; this can be rewritten as
 At this point, we might not want to re-build and reload all the time, but be able to iteratively run or debug our chunk without waiting around for the rest of the data system:
 ```R
 driver() -> x
-gcamdata:::module_energy_LA112.U_DEMO("MAKE", x)
-debug(gcamdata:::module_energy_LA112.U_DEMO)
-gcamdata:::module_energy_LA112.U_DEMO("MAKE", x)
+module_energy_LA112.U_DEMO("MAKE", x)
+debug(module_energy_LA112.U_DEMO)
+module_energy_LA112.U_DEMO("MAKE", x)
 ```
 
 It's also easy to highlight sections in the old code and run them one at a time, then print out data structures etc.
@@ -156,6 +156,8 @@ While we're at it, let's fill in appropriate descriptions and units for this out
 Hurray! We pass!
 
 Make sure the code has has good [[Documentation]].
+
+Remove the `@export` tag from the documentation.
 
 ### 11. Have an idea for a future improvement?
 
