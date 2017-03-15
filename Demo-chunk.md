@@ -67,7 +67,9 @@ L112.RsrcCurves_Mt_R_U$DEMO_VALUE <- energy.DEMO_CONSTANT
 - simple base -> tidyr/dplyr example
 	reshape, a match, an aggregate
 
-## 9. Look at data in old and new systems simultaneously
+## 9. Test (and fail)
+
+## 10. Look at data in old and new systems simultaneously
 
 ## 10. Find a pre-existing mistake and fix it
 
@@ -78,6 +80,16 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
   # put your fixed code, that produces new output, here
 }
 ```
+
+In this specific case:
+```R
+if(OLD_DATA_SYSTEM_BEHAVIOR) {
+  L112.RsrcCurves_Mt_R_U$DEMO_OOPS <- 1
+} else {
+  L112.RsrcCurves_Mt_R_U$DEMO_OOPS <- 2  # fixed from old data system
+}
+```
+
 ## 11. Have an idea for a future improvement?
 
 Open an issue.
