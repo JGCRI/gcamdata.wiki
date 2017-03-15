@@ -72,6 +72,7 @@ Run the chunk! We now have actual data flowing out. We can check this:
 ```R
 driver() -> x
 x[["L112.RsrcCurves_Mt_R_U_DEMO"]]
+attributes(x[["L112.RsrcCurves_Mt_R_U_DEMO"]])  # look 'behind the scenes'
 ```
 
 ## 7. Translate second part of code
