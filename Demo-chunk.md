@@ -94,8 +94,9 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
 
 Open an issue.
 
-## 12. Test
+## 12. Check the package
 
+This subjects the entire package (including your new code) to a series of rigorous tests and code quality checks.
 
 ## 13. Commit your work
 
