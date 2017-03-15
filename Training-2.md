@@ -117,16 +117,9 @@ gcamdata:::module_energy_LA112.U_DEMO("MAKE", x)
 
 It's also easy to highlight sections in the old code and run them one at a time, then print out data structures etc.
 
-### 10. Translate (incorrectly) third part of code
-
-- simple base -> tidyr/dplyr example
-	reshape, a match, an aggregate
-
-### 9. Test (and fail)
-
-### 10. Look at data in old and new systems simultaneously
-
 ### 10. Find a pre-existing mistake and fix it
+
+There's one other line of "computational" code we need to translate, but as we're doing this, we realize that this is really the wrong way to do this. The problem is that **we can't make an immediate fix**, because the testing code's job is to verify that we're producing _exactly_ the same outputs as the old system. In this case, code in a fix like this:
 
 ```R
 if(OLD_DATA_SYSTEM_BEHAVIOR) {
@@ -136,7 +129,8 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
 }
 ```
 
-In this specific case:
+In this specific case, it will look like:
+
 ```R
 if(OLD_DATA_SYSTEM_BEHAVIOR) {
   L112.RsrcCurves_Mt_R_U$DEMO_OOPS <- 1
@@ -144,6 +138,8 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
   L112.RsrcCurves_Mt_R_U$DEMO_OOPS <- 2  # fixed from old data system
 }
 ```
+
+Build, re-load, run the driver, and invoke tests. Hurray! We pass!
 
 ### 11. Have an idea for a future improvement?
 
