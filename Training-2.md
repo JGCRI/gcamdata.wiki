@@ -16,6 +16,8 @@ This may be done for you when we go 'live', but for now, [open an issue](https:/
 
 This ensures that you're up-to-date with any changes. Ensure that the `gcamdata` package build, loads, and tests without any problem.
 
+If you're comfortable with Git, you may want to create a new branch at this point.
+
 ### 2. Open the RStudio project files for both the new and old data systems
 
 Open them in two _concurrent_ sessions.
@@ -143,7 +145,7 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
 }
 ```
 
-Build, re-load, run the driver, and invoke tests...why are we still failing?
+Build, re-load, run the driver, and invoke tests...why are we still failing?!?
 
 ### 11. Flags, units, description
 
@@ -169,4 +171,4 @@ For a long chunk of code, you may want to do this periodically (i.e. not only on
 
 ### 14. Push your work up to the online repository
 
-This will trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page.
+This will automatically create a branch (name it something sensible), and then trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page.
