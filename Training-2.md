@@ -107,6 +107,8 @@ energy.DEMO_CONSTANT <- 1
 L112.RsrcCurves_Mt_R_U$DEMO_VALUE <- energy.DEMO_CONSTANT
 ```
 
+Don't forget about our [[Coding Guidelines and Style]]; this can be rewritten as a dplyr-style pipeline.
+
 ### 9. Debugging
 
 At this point, we might not want to re-build and reload all the time, but be able to iteratively run or debug our chunk without waiting around for the rest of the data system:
