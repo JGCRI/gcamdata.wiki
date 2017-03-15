@@ -1,3 +1,9 @@
+# An introduction to the `gcamdata` repository
+
+(Show them around)
+
+# Translating a code chunk
+
 The demo chunk is `DEMO_chunk_LA112.U.R`. Steps to translate it into new data system:
 
 ## 1. Open an issue
