@@ -151,6 +151,8 @@ While we're at it, let's fill in appropriate descriptions and units for this out
 
 Hurray! We pass!
 
+Make sure the code is has good [[Documentation]].
+
 ### 11. Have an idea for a future improvement?
 
 Open an issue.
