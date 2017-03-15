@@ -85,6 +85,10 @@ Open an issue.
 ## 12. Test
 
 
-- commit
+## 13. Commit your work
 
-- push
+For a long chunk of code, you may want to do this periodically (i.e. not only once at the very end).
+
+## 14. Push your work up to the online repository
+
+This will trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page.
