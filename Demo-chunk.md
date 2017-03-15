@@ -103,7 +103,7 @@ At this point, we might not want to re-build and reload all the time, but be abl
 ```R
 driver() -> x
 gcamdata:::module_energy_LA112.U_DEMO("MAKE", x)
-debug(module_energy_LA112.U_DEMO)
+debug(gcamdata:::module_energy_LA112.U_DEMO)
 gcamdata:::module_energy_LA112.U_DEMO("MAKE", x)
 ```
 
