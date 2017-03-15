@@ -2,6 +2,10 @@ The demo chunk is `DEMO_chunk_LA112.U.R`. Steps to translate it into new data sy
 
 ## 1. Open an issue
 
+## 2. Update (sync) your `gcamdata` repository
+
+This ensures that you're up-to-date with any changes.
+
 ## 2. Open both the RStudio project files for both the new and old data systems
 
 ## 3. Find the chunk in the new data system
