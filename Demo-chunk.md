@@ -77,11 +77,34 @@ attributes(x[["L112.RsrcCurves_Mt_R_U_DEMO"]])  # look 'behind the scenes'
 
 ## 7. Translate second part of code
 
-- debugging: driver() -> x, browser()
+The next part of the code uses a constant defined somewhere else in the (old) data system:
+```R
+L112.RsrcCurves_Mt_R_U$DEMO_VALUE <- ENERGY_DEMO_CONSTANT
+```
 
-Constant
+We need to go find where it's defined (Edit -> Find in Files) and then put it into the new data system, in `R/constants.R`. At the bottom of that file, add our new constant:
+
+```R
+# ======================================================================
+# Energy (demo) constants
+
+energy.DEMO_CONSTANT <- 1
+```
+
+...and now translate the new line into our chunk:
+
 ```R
 L112.RsrcCurves_Mt_R_U$DEMO_VALUE <- energy.DEMO_CONSTANT
+```
+
+## 8. Debugging
+
+At this point, we might not want to re-build and reload all the time, but be able to iteratively run or debug our chunk without waiting around for the rest of the data system:
+```R
+driver() -> x
+gcamdata:::module_energy_LA112.U_DEMO("MAKE", x)
+debug(module_energy_LA112.U_DEMO)
+gcamdata:::module_energy_LA112.U_DEMO("MAKE", x)
 ```
 
 ## 8. Translate (incorrectly) third part of code
