@@ -157,7 +157,7 @@ Hurray! We pass!
 
 Make sure the code has has good [[Documentation]].
 
-Remove the `@export` tag from the documentation.
+Remove the `@export` tag from the function header and rebuild the documentation (Build -> Document).
 
 ### 11. Have an idea for a future improvement?
 
@@ -165,7 +165,7 @@ Open an issue.
 
 ### 12. Check the package
 
-This subjects the entire package (including your new code) to a series of rigorous tests and code quality checks.
+This subjects the entire package (including your new code) to a series of rigorous tests and code quality checks. **There should be no ERRORs or WARNINGs.**
 
 ### 13. Commit your work
 
