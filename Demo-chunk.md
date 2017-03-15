@@ -52,7 +52,7 @@ This is occurring because **every chunk output must have defined precursors from
       add_precursors("L113.RsrcCurves_EJ_R_MSW") %>%
 ```
 
-Hurray! It runs! ...but the tests fail. Why?
+Hurray! It runs! ...but the tests (Build -> Test Package) fail. Why?
 
 ## 7. Translate first part of code
 
