@@ -56,6 +56,7 @@ Hurray! It runs! ...but the tests (Build -> Test Package) fail. Why?
 
 ## 7. Translate first part of code
 
+The first part of the code is trivial to translate; just remember that we're using `tibble` instead of `data.frame` throughout the new data system:
 ```R
 L112.RsrcCurves_Mt_R_U <- tibble(GCAM_region_ID = 1,
                                  resource = A12.U_curves$resource,
@@ -67,7 +68,11 @@ L112.RsrcCurves_Mt_R_U <- tibble(GCAM_region_ID = 1,
 
 At this point, tie this into the output.
 
-Run the chunk!
+Run the chunk! We now have actual data flowing out. We can check this:
+```R
+driver() -> x
+x[["L112.RsrcCurves_Mt_R_U_DEMO"]]
+```
 
 ## 7. Translate second part of code
 
