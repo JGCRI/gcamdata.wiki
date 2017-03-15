@@ -23,7 +23,7 @@ Search, or use the filename to locate the correct folder. Our demo chunk is loca
 To run the chunk follow these steps:
 * Change the Files pane to `energy-processing-code/` (i.e., go up one level)
 * Set the working directory to this (Session -> Set Working Directory -> To Files Pane Location)
-* Type `EMISSPROC_DIR <- getwd()` on the command line
+* Type `ENERGYPROC_DIR <- getwd()` on the command line
 * Source the code
 
 ## 5. Enable and run the chunk in the new system
@@ -38,11 +38,11 @@ So our new chunk immediately throws an error:
 >Couldn't find required data common/GCAM_region_names
 
 Notice that the new chunk declares as one of its inputs `FILE = "common/GCAM_region_names"`, and this
-file must not exist yet in the new data system.
+file must not exist yet in the new data system. To fix:
+* Go find the file in the old system. The "common/" above gives you a clue where it is (`_common/mappings/`)
+* Copy it into the new system, into `inst/extdata/common/`
 
-Go find the file in the old system. Copy it into the new one...
-
-Build and re-load, and run again.
+Build and re-load, and run again. You'll hit another file-not-found error, which you can fix similarly.
 
 ## 7. Translate first part of code
 
