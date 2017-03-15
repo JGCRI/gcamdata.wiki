@@ -6,15 +6,35 @@ The demo chunk is `DEMO_chunk_LA112.U.R`. Steps to translate it into new data sy
 
 This ensures that you're up-to-date with any changes.
 
-## 2. Open both the RStudio project files for both the new and old data systems
+## 2. Open the RStudio project files for both the new and old data systems
+
+Open them in two _concurrent_ sessions.
 
 ## 3. Find the chunk in the new data system
 
+Search, or look through the list of pre-generated chunks.
+
 ## 4. Find and run the chunk in the old data system
+
+Search, or use the filename to locate the correct folder.
 
 ## 5. Enable and run the chunk in the new system
 
+* Remove `_DISABLED` in two spots (function name and documentation)
+* Build and re-load
+* `driver()`
+
 ## 6. Deal with initial error: files not found
+
+So our new chunk immediately throws an error:
+>Couldn't find required data common/GCAM_region_names
+
+Notice that the new chunk declares as one of its inputs `FILE = "common/GCAM_region_names"`, and this
+file must not exist yet in the new data system.
+
+Go find the file in the old system. Copy it into the new one...
+
+Build and re-load, and run again.
 
 ## 7. Translate first part of code
 
