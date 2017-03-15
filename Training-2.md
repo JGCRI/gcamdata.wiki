@@ -50,6 +50,8 @@ file must not exist yet in the new data system. To fix:
 * Go find the file in the old system. The "common/" above gives you a clue where it is (`_common/mappings/`)
 * Copy it into the new system, into `inst/extdata/common/`
 
+(More information can be found on the Wiki Page [[Chunk Inputs and Globals]].)
+
 Build and re-load, and run again. You'll hit another file-not-found error, which you can fix similarly.
 
 Once the chunk has all its file inputs, it will run but then hit another error:
