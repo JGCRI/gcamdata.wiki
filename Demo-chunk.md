@@ -62,12 +62,14 @@ Constant
 L112.RsrcCurves_Mt_R_U$DEMO_VALUE <- energy.DEMO_CONSTANT
 ```
 
-## 8. Translate third part of code
+## 8. Translate (incorrectly) third part of code
 
 - simple base -> tidyr/dplyr example
 	reshape, a match, an aggregate
 
-## 9. Find a mistake and fix it
+## 9. Look at data in old and new systems simultaneously
+
+## 10. Find a pre-existing mistake and fix it
 
 ```R
 if(OLD_DATA_SYSTEM_BEHAVIOR) {
@@ -76,11 +78,11 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
   # put your fixed code, that produces new output, here
 }
 ```
-## 10. Have an idea for a future improvement?
+## 11. Have an idea for a future improvement?
 
 Open an issue.
 
-## 10. Test
+## 12. Test
 
 
 - commit
