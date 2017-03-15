@@ -11,9 +11,9 @@ This can be downloaded [here](https://desktop.github.com).
 
 The easiest environment for most people to use; it can be downloaded [here](https://www.rstudio.com/products/rstudio/download/). If you already have R installed, it needs to be version 3.2 or higher.
 
-### Install the `devtools` package
+### Install required packages
 ```R
-install.packages("devtools")
+install.packages(c("devtools", "dplyr", "tidyr", "readr", "testthat", "mockr", "assertthat"))
 ```
 
 ### Clone this repository to your computer
