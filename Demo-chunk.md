@@ -1,28 +1,30 @@
-# An introduction to the `gcamdata` repository
+# DSR training part 2
+
+## An introduction to the `gcamdata` repository
 
 (Show them around)
 
-# Translating a code chunk
+## Translating a code chunk
 
 The demo chunk is `DEMO_chunk_LA112.U.R`. Steps to translate it into new data system:
 
-## 1. Open an issue
+### 1. Open an issue
 
 This may be done for you when we go 'live', but for now, [open an issue](https://github.com/JGCRI/gcamdata/issues) titled "DEMO_chunk_LA112.U.R" and assign it yourself.
 
-## 2. Update (sync) your `gcamdata` repository
+### 2. Update (sync) your `gcamdata` repository
 
 This ensures that you're up-to-date with any changes. Ensure that the `gcamdata` package build, loads, and tests without any problem.
 
-## 2. Open the RStudio project files for both the new and old data systems
+### 2. Open the RStudio project files for both the new and old data systems
 
 Open them in two _concurrent_ sessions.
 
-## 3. Find the chunk in the new data system
+### 3. Find the chunk in the new data system
 
 Search, or look through the list of pre-generated chunks.
 
-## 4. Find and run the chunk in the old data system
+### 4. Find and run the chunk in the old data system
 
 Search, or use the filename to locate the correct folder. Our demo chunk is located in `energy-processing-code/level1/L112.U_DEMO.R`. Open it.
 
@@ -32,13 +34,13 @@ To run the chunk follow these steps:
 * Type `ENERGYPROC_DIR <- getwd()` on the command line
 * Source the code
 
-## 5. Enable and run the chunk in the new system
+### 5. Enable and run the chunk in the new system
 
 * Remove `_DISABLED` in two spots (function name and documentation)
 * Build and re-load
 * `driver()`
 
-## 6. Deal with initial error: files not found
+### 6. Deal with initial error: files not found
 
 So our new chunk immediately throws an error:
 >Couldn't find required data common/GCAM_region_names
@@ -60,7 +62,7 @@ This is occurring because **every chunk output must have defined precursors from
 
 Hurray! It runs! ...but the tests (Build -> Test Package) fail. Why?
 
-## 7. Translate first part of code
+### 7. Translate first part of code
 
 The first part of the code is trivial to translate; just remember that we're using `tibble` instead of `data.frame` throughout the new data system:
 ```R
@@ -81,7 +83,7 @@ x[["L112.RsrcCurves_Mt_R_U_DEMO"]]
 attributes(x[["L112.RsrcCurves_Mt_R_U_DEMO"]])  # look 'behind the scenes'
 ```
 
-## 7. Translate second part of code
+### 8. Translate second part of code
 
 The next part of the code uses a constant defined somewhere else in the (old) data system:
 ```R
@@ -103,7 +105,7 @@ energy.DEMO_CONSTANT <- 1
 L112.RsrcCurves_Mt_R_U$DEMO_VALUE <- energy.DEMO_CONSTANT
 ```
 
-## 8. Debugging
+### 9. Debugging
 
 At this point, we might not want to re-build and reload all the time, but be able to iteratively run or debug our chunk without waiting around for the rest of the data system:
 ```R
@@ -113,16 +115,16 @@ debug(gcamdata:::module_energy_LA112.U_DEMO)
 gcamdata:::module_energy_LA112.U_DEMO("MAKE", x)
 ```
 
-## 8. Translate (incorrectly) third part of code
+### 10. Translate (incorrectly) third part of code
 
 - simple base -> tidyr/dplyr example
 	reshape, a match, an aggregate
 
-## 9. Test (and fail)
+### 9. Test (and fail)
 
-## 10. Look at data in old and new systems simultaneously
+### 10. Look at data in old and new systems simultaneously
 
-## 10. Find a pre-existing mistake and fix it
+### 10. Find a pre-existing mistake and fix it
 
 ```R
 if(OLD_DATA_SYSTEM_BEHAVIOR) {
@@ -141,18 +143,18 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
 }
 ```
 
-## 11. Have an idea for a future improvement?
+### 11. Have an idea for a future improvement?
 
 Open an issue.
 
-## 12. Check the package
+### 12. Check the package
 
 This subjects the entire package (including your new code) to a series of rigorous tests and code quality checks.
 
-## 13. Commit your work
+### 13. Commit your work
 
 For a long chunk of code, you may want to do this periodically (i.e. not only once at the very end).
 
-## 14. Push your work up to the online repository
+### 14. Push your work up to the online repository
 
 This will trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page.
