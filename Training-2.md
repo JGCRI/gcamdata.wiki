@@ -32,7 +32,7 @@ Search, or use the filename to locate the correct folder. Our demo chunk is loca
 
 To run the chunk follow these steps:
 * Change the Files pane to `energy-processing-code/` (i.e., go up one level)
-* Set the working directory to this (Session -> Set Working Directory -> To Files Pane Location)
+* Set the working directory to this (`Session -> Set Working Directory -> To Files Pane Location`)
 * Type `ENERGYPROC_DIR <- getwd()` on the command line
 * Source the code
 
@@ -66,13 +66,14 @@ This is occurring because **every chunk output must have defined precursors from
       add_precursors("L113.RsrcCurves_EJ_R_MSW") %>%
 ```
 
-Hurray! It runs! ...but the tests (Build -> Test Package) fail. Why? Because the output we're producing doesn't match the output produced by the original data system (which is what the `oldnew` test is checking against).
+Hurray! It runs! ...but the tests (`Build -> Test Package`) fail. Why? Because the output we're producing doesn't match the output produced by the original data system (which is what the `oldnew` test is checking against).
 
 Many more details about the tests we put chunks through can be found [[on the relevant wiki page|Chunk Testing]].
 
 ### 8. Translate first part of code
 
 The first part of the code is trivial to translate; just remember that we're using `tibble` instead of `data.frame` throughout the new data system:
+
 ```R
 L112.RsrcCurves_Mt_R_U <- tibble(GCAM_region_ID = 1,
                                  resource = A12.U_curves$resource,
@@ -98,7 +99,7 @@ The next part of the code uses a constant defined somewhere else in the (old) da
 L112.RsrcCurves_Mt_R_U$DEMO_VALUE <- ENERGY_DEMO_CONSTANT
 ```
 
-We need to go find where it's defined (Edit -> Find in Files) and then put it into the new data system, in `R/constants.R`. At the bottom of that file, add our new constant:
+We need to go find where it's defined (`Edit -> Find in Files`) and then put it into the new data system, in `R/constants.R`. At the bottom of that file, add our new constant:
 
 ```R
 # ======================================================================
@@ -205,9 +206,9 @@ While we're at it, let's fill in appropriate descriptions and units for this out
 
 Build, reload, run the driver, run the tests...hurray! We pass!
 
-Make sure the code has has good [[Documentation]].
+Make sure the code has good [[Documentation]].
 
-Remove the `@export` tag from the function header and rebuild the documentation (Build -> Document).
+Remove the `@export` tag from the function header and rebuild the documentation (`Build -> Document`).
 
 ### 14. Have an idea for a future improvement?
 
@@ -215,7 +216,7 @@ Open an issue, assigning a relevant label (e.g. "Enhancement").
 
 ### 15. Check the package
 
-Build -> Check Package
+Invoke by `Build -> Check Package`.
 
 This subjects the entire package (including your new code) to a series of rigorous tests and code quality checks. **There should be no ERRORs or WARNINGs.**
 
@@ -225,4 +226,4 @@ For a long chunk of code, you may want to do this periodically (i.e. not only on
 
 ### 17 (this has become a long list). Push your work up to the online repository
 
-This will automatically create a branch (name it something sensible), and then trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page.
+Back in GitHub Desktop (can also be done from RStudio or the command line), sync your work. This will automatically create a branch (name it something sensible), and then trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page.
