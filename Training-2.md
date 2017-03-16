@@ -78,7 +78,7 @@ L112.RsrcCurves_Mt_R_U <- tibble(GCAM_region_ID = 1,
                                  available = A12.U_curves$available)
 ```
 
-At this point, tie this into the output.
+At this point, tie this into the output (replace `tibble() %>%` with `L112.RsrcCurves_Mt_R_U %>%`.
 
 Run the chunk! We now have actual data flowing out. We can check this:
 ```R
