@@ -6,6 +6,8 @@
 
 ## Translating a code chunk
 
+What's a chunk? It corresponds to a single _file_ in the old data system, and (usually) a single _function_ in the new data system.
+
 The demo chunk is `DEMO_chunk_LA112.U.R`. Steps to translate it into new data system:
 
 ### 1. Open an issue
@@ -50,6 +52,7 @@ So our new chunk immediately throws an error:
 Notice that the new chunk declares as one of its inputs `FILE = "common/GCAM_region_names"`, and this
 file must not exist yet in the new data system. To fix:
 * Go find the file in the old system. The "common/" above gives you a clue where it is (`_common/mappings/`)
+* **Look at the file.** Is it properly documented? If not, open an issue and/or discuss with others
 * Copy it into the new system, into `inst/extdata/common/`
 
 More information can be found on the Wiki Page [[Chunk Inputs and Globals]].
@@ -63,7 +66,7 @@ Once the chunk has all its file inputs, it will run but then hit another error:
 
 This is occurring because **every chunk output must have defined precursors from one or more of the chunk inputs**, and we haven't set any yet (the code skeleton we're working from doesn't fill in those names). Go up a few lines and for now change the relevant line to:
 ```R
-      add_precursors("L113.RsrcCurves_EJ_R_MSW") %>%
+      add_precursors("L113.RsrcCurves_EJ_R_MSW", "common/GCAM_region_names", "energy/A12.U_curves") %>%
 ```
 
 Hurray! It runs! ...but the tests (`Build -> Test Package`) fail. Why? Because the output we're producing doesn't match the output produced by the original data system (which is what the `oldnew` test is checking against).
@@ -107,6 +110,8 @@ We need to go find where it's defined (`Edit -> Find in Files`) and then put it 
 
 energy.DEMO_CONSTANT <- 1
 ```
+
+(Note that constants need to be all UPPER CASE except for an optional lowercase prefix, as above, specifying their "domain". The test code checks for this.)
 
 ...and now translate the new line into our chunk, using a dplyr-style pipeline (see [[Coding Guidelines and Style]]):
 
@@ -155,7 +160,15 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
 }
 ```
 
+Generally, there are three categories of fixes:
+1. We know it's wrong - use mechanism above
+2. It's technically correct but there's a better way of doing it - use mechanism above
+3. There's a better way but too hard, or not enough knowledge, to do now - open an issue
+4. (Also, mistakes that we don't know are wrong. Hope review catches these.)
+
 ### 12. A data merge -> join
+
+**Any `merge()` or `match()` call in the old code should make you look very carefully.** Explain why.
 
 Finally, there's a `merge` call in the old code. We translate this to a `left_join` and have our final data pipeline:
 
