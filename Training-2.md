@@ -10,7 +10,7 @@ The demo chunk is `DEMO_chunk_LA112.U.R`. Steps to translate it into new data sy
 
 ### 1. Open an issue
 
-This may be done for you when we go 'live', but for now, [open an issue](https://github.com/JGCRI/gcamdata/issues) titled "DEMO_chunk_LA112.U.R" and assign it yourself.
+This may be done for you when we go 'live', but for now, [open an issue](https://github.com/JGCRI/gcamdata/issues) titled "DEMO_chunk_LA112.U.R" and assign it to yourself.
 
 ### 2. Update (sync) your `gcamdata` repository
 
@@ -181,8 +181,8 @@ Build, re-load, run the driver, and invoke tests...why are we still failing?!?
 
 We're failing because of the shape of the data. For most data system chunks, we're going to 
 transform the datasets to 'long' form and leave them that way. But this means we need to signal
-the testing code that this dataset has a different form than the original, and code skeleton has this 
-signal pre-written:
+the testing code that this dataset has a different form than the original, and the code skeleton has this 
+signal pre-written into it:
 
 ```R
       # typical flags, but there are others--see `constants.R`
