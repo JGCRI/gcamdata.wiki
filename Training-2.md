@@ -2,7 +2,7 @@
 
 ## An introduction to the `gcamdata` repository
 
-(Show them around)
+(Take a look around...)
 
 ## Translating a code chunk
 
@@ -66,7 +66,7 @@ This is occurring because **every chunk output must have defined precursors from
       add_precursors("L113.RsrcCurves_EJ_R_MSW") %>%
 ```
 
-Hurray! It runs! ...but the tests (Build -> Test Package) fail. Why?
+Hurray! It runs! ...but the tests (Build -> Test Package) fail. Why? Because the output we're producing doesn't match the output produced by the original data system (which is what the `oldnew` test is checking against).
 
 ### 8. Translate first part of code
 
@@ -209,9 +209,11 @@ Remove the `@export` tag from the function header and rebuild the documentation 
 
 ### 14. Have an idea for a future improvement?
 
-Open an issue.
+Open an issue, assigning a relevant label (e.g. "Enhancement").
 
 ### 15. Check the package
+
+Build -> Check Package
 
 This subjects the entire package (including your new code) to a series of rigorous tests and code quality checks. **There should be no ERRORs or WARNINGs.**
 
