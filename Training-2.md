@@ -103,13 +103,18 @@ We need to go find where it's defined (Edit -> Find in Files) and then put it in
 energy.DEMO_CONSTANT <- 1
 ```
 
-...and now translate the new line into our chunk:
+...and now translate the new line into our chunk, using a dplyr-style pipeline (see [[Coding Guidelines and Style]]):
 
 ```R
-L112.RsrcCurves_Mt_R_U$DEMO_VALUE <- energy.DEMO_CONSTANT
+tibble(GCAM_region_ID = 1,
+       resource = A12.U_curves$resource,
+       subresource = A12.U_curves$subresource,
+       grade = A12.U_curves$grade,
+       extractioncost = A12.U_curves$extractioncost,
+       available = A12.U_curves$available) %>%
+  mutate(DEMO_VALUE = energy.DEMO_CONSTANT) ->
+  L112.RsrcCurves_Mt_R_U
 ```
-
-Don't forget about our [[Coding Guidelines and Style]]; this can be rewritten as a dplyr-style pipeline.
 
 ### 9. Debugging
 
@@ -143,6 +148,31 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
 } else {
   L112.RsrcCurves_Mt_R_U$DEMO_OOPS <- 2  # fixed from old data system
 }
+```
+
+### 11. A data merge -> join
+
+Finally, there's a `merge` call in the old code. We translate this to a `left_join` and have our final data pipeline:
+
+```R
+tibble(GCAM_region_ID = 1,
+       resource = A12.U_curves$resource,
+       subresource = A12.U_curves$subresource,
+       grade = A12.U_curves$grade,
+       extractioncost = A12.U_curves$extractioncost,
+       available = A12.U_curves$available) %>%
+  mutate(DEMO_VALUE = energy.DEMO_CONSTANT) ->
+  L112.RsrcCurves_Mt_R_U
+
+if(OLD_DATA_SYSTEM_BEHAVIOR) {
+  L112.RsrcCurves_Mt_R_U$DEMO_OOPS <- 1
+} else {
+  L112.RsrcCurves_Mt_R_U$DEMO_OOPS <- 2  # fixed from old data system
+}
+
+RsrcCurves_Mt_R_U %>%
+  left_join(GCAM_region_names, by = "GCAM_region_ID") %>%
+  ...
 ```
 
 Build, re-load, run the driver, and invoke tests...why are we still failing?!?
