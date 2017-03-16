@@ -179,12 +179,24 @@ Build, re-load, run the driver, and invoke tests...why are we still failing?!?
 
 ### 11. Flags, units, description
 
-TODO - shape of data output - have to remove FLAG_LONG_FORM
+We're failing because of the shape of the data. For most data system chunks, we're going to 
+transform the datasets to 'long' form and leave them that way. But this means we need to signal
+the testing code that this dataset has a different form than the original, and code skeleton has this 
+signal pre-written:
+
+```R
+      # typical flags, but there are others--see `constants.R`
+      add_flags(FLAG_LONG_FORM, FLAG_NO_XYEAR) ->
+```
+
+Whoops! For THIS dataset, we haven't reshaped it, so it's the same form as the original. So we need to remove that `FLAG_LONG_FORM` flag.
 
 While we're at it, let's fill in appropriate descriptions and units for this output, and **update the precursors** to correctly reflect the processing.
 
 ```R
-      add_precursors("L113.RsrcCurves_EJ_R_MSW", "GCAM_region_names") %>%
+      add_precursors("L113.RsrcCurves_EJ_R_MSW", "GCAM_region_names") %>%  # because both went into output data
+      add_flags(FLAG_NO_XYEAR) ->
+      L112.RsrcCurves_Mt_R_U_DEMO
 ```
 
 Build, reload, run the driver, run the tests...hurray! We pass!
