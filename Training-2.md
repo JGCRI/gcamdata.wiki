@@ -183,7 +183,11 @@ TODO - shape of data output - have to remove FLAG_LONG_FORM
 
 While we're at it, let's fill in appropriate descriptions and units for this output, and **update the precursors** to correctly reflect the processing.
 
-Hurray! We pass!
+```R
+      add_precursors("L113.RsrcCurves_EJ_R_MSW", "GCAM_region_names") %>%
+```
+
+Build, reload, run the driver, run the tests...hurray! We pass!
 
 Make sure the code has has good [[Documentation]].
 
