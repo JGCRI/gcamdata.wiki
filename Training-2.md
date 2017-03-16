@@ -18,15 +18,15 @@ This ensures that you're up-to-date with any changes. Ensure that the `gcamdata`
 
 If you're comfortable with Git, you may want to create a new branch at this point.
 
-### 2. Open the RStudio project files for both the new and old data systems
+### 3. Open the RStudio project files for both the new and old data systems
 
 Open them in two _concurrent_ sessions.
 
-### 3. Find the chunk in the new data system
+### 4. Find the chunk in the new data system
 
 Search, or look through the list of pre-generated chunks.
 
-### 4. Find and run the chunk in the old data system
+### 5. Find and run the chunk in the old data system
 
 Search, or use the filename to locate the correct folder. Our demo chunk is located in `energy-processing-code/level1/L112.U_DEMO.R`. Open it.
 
@@ -36,13 +36,13 @@ To run the chunk follow these steps:
 * Type `ENERGYPROC_DIR <- getwd()` on the command line
 * Source the code
 
-### 5. Enable and run the chunk in the new system
+### 6. Enable and run the chunk in the new system
 
 * Remove `_DISABLED` in two spots (function name and documentation)
 * Build and re-load
 * `driver()`
 
-### 6. Deal with initial error: files not found
+### 7. Deal with initial error: files not found
 
 So our new chunk immediately throws an error:
 >Couldn't find required data common/GCAM_region_names
@@ -66,7 +66,7 @@ This is occurring because **every chunk output must have defined precursors from
 
 Hurray! It runs! ...but the tests (Build -> Test Package) fail. Why?
 
-### 7. Translate first part of code
+### 8. Translate first part of code
 
 The first part of the code is trivial to translate; just remember that we're using `tibble` instead of `data.frame` throughout the new data system:
 ```R
@@ -87,7 +87,7 @@ x[["L112.RsrcCurves_Mt_R_U_DEMO"]]
 attributes(x[["L112.RsrcCurves_Mt_R_U_DEMO"]])  # look 'behind the scenes'
 ```
 
-### 8. Translate second part of code
+### 9. Translate second part of code
 
 The next part of the code uses a constant defined somewhere else in the (old) data system:
 ```R
@@ -116,7 +116,7 @@ tibble(GCAM_region_ID = 1,
   L112.RsrcCurves_Mt_R_U
 ```
 
-### 9. Debugging
+### 10. Debugging
 
 At this point, we might not want to re-build and reload all the time, but be able to iteratively run or debug our chunk without waiting around for the rest of the data system:
 ```R
@@ -128,7 +128,7 @@ module_energy_LA112.U_DEMO("MAKE", x)
 
 It's also easy to highlight sections in the old code and run them one at a time, then print out data structures etc.
 
-### 10. Find a pre-existing mistake and fix it
+### 11. Find a pre-existing mistake and fix it
 
 There's one other line of "computational" code we need to translate, but as we're doing this, we realize that this is really the wrong way to do this. The problem is that **we can't make an immediate fix**, because the testing code's job is to verify that we're producing _exactly_ the same outputs as the old system. In this case, code in a fix like this:
 
@@ -150,7 +150,7 @@ if(OLD_DATA_SYSTEM_BEHAVIOR) {
 }
 ```
 
-### 11. A data merge -> join
+### 12. A data merge -> join
 
 Finally, there's a `merge` call in the old code. We translate this to a `left_join` and have our final data pipeline:
 
@@ -177,7 +177,7 @@ RsrcCurves_Mt_R_U %>%
 
 Build, re-load, run the driver, and invoke tests...why are we still failing?!?
 
-### 11. Flags, units, description
+### 13. Flags, units, description
 
 We're failing because of the shape of the data. For most data system chunks, we're going to 
 transform the datasets to 'long' form and leave them that way. But this means we need to signal
@@ -205,18 +205,18 @@ Make sure the code has has good [[Documentation]].
 
 Remove the `@export` tag from the function header and rebuild the documentation (Build -> Document).
 
-### 11. Have an idea for a future improvement?
+### 14. Have an idea for a future improvement?
 
 Open an issue.
 
-### 12. Check the package
+### 15. Check the package
 
 This subjects the entire package (including your new code) to a series of rigorous tests and code quality checks. **There should be no ERRORs or WARNINGs.**
 
-### 13. Commit your work
+### 16. Commit your work
 
 For a long chunk of code, you may want to do this periodically (i.e. not only once at the very end).
 
-### 14. Push your work up to the online repository
+### 17 (this has become a long list). Push your work up to the online repository
 
 This will automatically create a branch (name it something sensible), and then trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page.
