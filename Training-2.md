@@ -18,17 +18,19 @@ This may be done for you when we go 'live', but for now, [open an issue](https:/
 
 This ensures that you're up-to-date with any changes. Ensure that the `gcamdata` package build, loads, and tests without any problem.
 
-If you're comfortable with Git, you may want to create a new branch at this point.
+### 3. Create a branch
 
-### 3. Open the RStudio project files for both the new and old data systems
+In the GitHub Desktop app, [create a new branch](https://help.github.com/desktop/guides/contributing/creating-a-branch-for-your-work/). Give it a sensible name, e.g. `ben-L112.U_DEMO`.
+
+### 4. Open the RStudio project files for both the new and old data systems
 
 Open them in two _concurrent_ sessions.
 
-### 4. Find the chunk in the new data system
+### 5. Find the chunk in the new data system
 
 Search, or look through the list of pre-generated chunks.
 
-### 5. Find and run the chunk in the old data system
+### 6. Find and run the chunk in the old data system
 
 Search, or use the filename to locate the correct folder. Our demo chunk is located in `energy-processing-code/level1/L112.U_DEMO.R`. Open it.
 
@@ -38,13 +40,13 @@ To run the chunk follow these steps:
 * Type `ENERGYPROC_DIR <- getwd()` on the command line
 * Source the code
 
-### 6. Enable and run the chunk in the new system
+### 7. Enable and run the chunk in the new system
 
 * Remove `_DISABLED` in two spots (function name and documentation)
 * Build and re-load
 * `driver()`
 
-### 7. Deal with initial error: files not found
+### 8. Deal with initial error: files not found
 
 So our new chunk immediately throws an error:
 >Couldn't find required data common/GCAM_region_names
@@ -52,8 +54,9 @@ So our new chunk immediately throws an error:
 Notice that the new chunk declares as one of its inputs `FILE = "common/GCAM_region_names"`, and this
 file must not exist yet in the new data system. To fix:
 * Go find the file in the old system. The "common/" above gives you a clue where it is (`_common/mappings/`)
-* **Look at the file.** Is it properly documented? If not, open an issue and/or discuss with others
+* **Look at the file.** Is it properly documented? Does it make sense? If not, open an issue and/or discuss with others
 * Copy it into the new system, into `inst/extdata/common/`
+* If the file is large (>1 MB or so), please compress (`zip` or `gz`) it.
 
 More information can be found on the Wiki Page [[Chunk Inputs and Globals]].
 
