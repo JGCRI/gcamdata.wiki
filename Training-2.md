@@ -76,7 +76,7 @@ Hurray! It runs! ...but the tests (`Build -> Test Package`) fail. Why? Because t
 
 Many more details about the tests we put chunks through can be found [[on the relevant wiki page|Chunk Testing]].
 
-### 8. Translate first part of code
+### 9. Translate first part of code
 
 The first part of the code is trivial to translate; just remember that we're using `tibble` instead of `data.frame` throughout the new data system:
 
@@ -98,7 +98,7 @@ x[["L112.RsrcCurves_Mt_R_U_DEMO"]]
 attributes(x[["L112.RsrcCurves_Mt_R_U_DEMO"]])  # look 'behind the scenes'
 ```
 
-### 9. Translate second part of code
+### 10. Translate second part of code
 
 The next part of the code uses a constant defined somewhere else in the (old) data system:
 ```R
@@ -129,7 +129,7 @@ tibble(GCAM_region_ID = 1,
   L112.RsrcCurves_Mt_R_U
 ```
 
-### 10. Debugging
+### 11. Debugging
 
 At this point, we might not want to re-build and reload all the time, but be able to iteratively run or debug our chunk without waiting around for the rest of the data system:
 ```R
@@ -141,7 +141,7 @@ module_energy_LA112.U_DEMO("MAKE", x)
 
 It's also easy to highlight sections in the old code and run them one at a time, then print out data structures etc.
 
-### 11. Find a pre-existing mistake and fix it
+### 12. Find a pre-existing mistake and fix it
 
 There's one other line of "computational" code we need to translate, but as we're doing this, we realize that this is really the wrong way to do this. The problem is that **we can't make an immediate fix**, because the testing code's job is to verify that we're producing _exactly_ the same outputs as the old system. In this case, code in a fix like this:
 
@@ -169,7 +169,7 @@ Generally, there are three categories of fixes:
 3. There's a better way but too hard, or not enough knowledge, to do now - open an issue
 4. (Also, mistakes that we don't know are wrong. Hope review catches these.)
 
-### 12. A data merge -> join
+### 13. A data merge -> join
 
 **Any `merge()` or `match()` call in the old code should make you look very carefully.** Explain why.
 
@@ -198,7 +198,7 @@ RsrcCurves_Mt_R_U %>%
 
 Build, re-load, run the driver, and invoke tests...why are we still failing?!?
 
-### 13. Flags, units, description
+### 14. Flags, units, description
 
 We're failing because of the shape of the data. For most data system chunks, we're going to 
 transform the datasets to 'long' form and leave them that way. But this means we need to signal
@@ -226,20 +226,20 @@ Make sure the code has good [[Documentation]].
 
 Remove the `@export` tag from the function header and rebuild the documentation (`Build -> Document`).
 
-### 14. Have an idea for a future improvement?
+### 15. Have an idea for a future improvement?
 
 Open an issue, assigning a relevant label (e.g. "Enhancement").
 
-### 15. Check the package
+### 16. Check the package
 
 Invoke by `Build -> Check Package`.
 
 This subjects the entire package (including your new code) to a series of rigorous tests and code quality checks. **There should be no ERRORs or WARNINGs.**
 
-### 16. Commit your work
+### 17. Commit your work
 
 For a long chunk of code, you may want to do this periodically (i.e. not only once at the very end).
 
-### 17 (this has become a long list). Push your work up to the online repository
+### 18 (my, this has become a long list). Push your work up to the online repository
 
 Back in GitHub Desktop (can also be done from RStudio or the command line), sync your work. This will automatically create a branch (name it something sensible), and then trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page.
