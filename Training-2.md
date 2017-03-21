@@ -32,7 +32,7 @@ Search, or look through the list of pre-generated chunks.
 
 ### 6. Find and run the chunk in the old data system
 
-Search, or use the filename to locate the correct folder. Our demo chunk is located in `energy-processing-code/level1/L112.U_DEMO.R`. Open it.
+**The name of the original chunk, and its location, can usually be found in the new function documentation**. If not search in RStudio, or use the filename to locate the correct folder. Our demo chunk is located in `energy-processing-code/level1/L112.U_DEMO.R`. Open it.
 
 To run the chunk follow these steps:
 * Change the Files pane to `energy-processing-code/` (i.e., go up one level)
