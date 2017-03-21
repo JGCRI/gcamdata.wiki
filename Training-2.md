@@ -46,6 +46,8 @@ To run the chunk follow these steps:
 * Build and re-load (note: occasionally this gives a documentation error; in that case `Build -> Document` first)
 * `driver()`
 
+Note that this is the general sequence of steps you'll use: make an edit; Build and Reload; and then `driver()` or call the chunk directly (see #11 below).
+
 ### 8. Deal with initial error: files not found
 
 So our new chunk immediately throws an error:
