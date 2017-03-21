@@ -43,7 +43,7 @@ To run the chunk follow these steps:
 ### 7. Enable and run the chunk in the new system
 
 * Remove `_DISABLED` in two spots (function name and documentation)
-* Build and re-load
+* Build and re-load (note: occasionally this gives a documentation error; in that case `Build -> Document` first)
 * `driver()`
 
 ### 8. Deal with initial error: files not found
