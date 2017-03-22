@@ -14,13 +14,13 @@ The demo chunk is `DEMO_chunk_LA112.U.R`. Steps to translate it into new data sy
 
 This may be done for you when we go 'live', but for now, [open an issue](https://github.com/JGCRI/gcamdata/issues) titled "DEMO_chunk_LA112.U.R" and assign it to yourself.
 
-### 2. Update (sync) your `gcamdata` repository
+### 2. Update (sync) your `gcamdata` and `gcam-data-system-OLD` repositories
 
 This ensures that you're up-to-date with any changes. Ensure that the `gcamdata` package build, loads, and tests without any problem.
 
 ### 3. Create a branch
 
-In the GitHub Desktop app, [create a new branch](https://help.github.com/desktop/guides/contributing/creating-a-branch-for-your-work/). Give it a sensible name, e.g. `ben-L112.U_DEMO`.
+In the GitHub Desktop app, [create a new branch](https://help.github.com/desktop/guides/contributing/creating-a-branch-for-your-work/). Give it a sensible name, e.g. `ben-L112.U_DEMO`. Create a different branch for every chunk you work on.
 
 ### 4. Open the RStudio project files for both the new and old data systems
 
@@ -244,4 +244,4 @@ For a long chunk of code, you may want to do this periodically (i.e. not only on
 
 ### 18 (my, this has become a long list). Push your work up to the online repository
 
-Back in GitHub Desktop (can also be done from RStudio or the command line), sync your work. This will automatically create a branch (name it something sensible), and then trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page.
+Back in GitHub Desktop (can also be done from RStudio or the command line), sync your work. This will automatically create a branch (name it something sensible), and then trigger tests. Go look at the [Pull Requests](https://github.com/JGCRI/gcamdata/pulls) page. When your PR is accepted and merged, delete your branch (see step 3).
