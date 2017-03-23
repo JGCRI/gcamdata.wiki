@@ -1,7 +1,7 @@
 Most (all?) input files are comma separated value (CSV).
 
 
-Compress any file larger than ~2 MB
+Compress any file larger than ~1 MB (giving it either a `.zip` or `.gz` extension).
 
 - look at (open) files as they're brought over from old data system
 - check how/if documented
