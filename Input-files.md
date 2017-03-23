@@ -22,3 +22,12 @@ All CSV input files should have a header that looks like this:
 (data starts here)
 ```
 
+### Units
+
+Common units and how they should be abbreviated:
+
+Unit or situation | Example 'Units' entry
+----------------- | -----------------------
+No units          | Unitless
+Various units     | Mt for 'x', USD1990 for 'y'
+
