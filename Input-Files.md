@@ -1,16 +1,19 @@
-Most (all?) input files are comma separated value (CSV).
+Most input files are comma separated value (CSV).
 
-
-Compress any file larger than ~1 MB (giving it either a `.zip` or `.gz` extension).
+The [[Driver]] will throw an error if the input files needed by your chunk aren't available. These need to be copied over from the old data system; we also require some QA/QC to be done on them as well.
 
 - look at (open) files as they're brought over from old data system
 - check how/if documented
-- open an issue if documentation not adequate
+- If documentation isn't adequate, fix if possible
+- If documentation isn't adequate and you can't fix, open an issue!
+- **We require CSV files to have metadata headers**. See below.
 - Be careful with editing in Excel (e.g., a comma within a line will result in a tab and the remainder of the line will not be read in by the metadata parser)
+
+Please compress any file larger than ~1 MB (giving it either a `.zip` or `.gz` extension).
 
 ## Documenting input files
 
-All CSV input files should have a header that looks like this:
+All CSV input files should have a header that looks something like this:
 
 ```
 # File: filename
