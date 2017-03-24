@@ -35,4 +35,4 @@ No units          | Unitless
 Variables with more than one unit in the same table  | Mt for 'x', USD1990 for 'y'
 Units given as a column (or perhaps row) in the csv table     | Units-in-table
 
-Do not guess at units! Find the original source file or ask someone if you are not certain. For the DSR in the near-term, "unknown" could be acceptable until someone who knows for sure can fill this in.
+**Do not guess at units!** Find the original source file or ask someone if you are not certain. As a last resort, "unknown" is acceptable (but in that case be sure to open an issue).
