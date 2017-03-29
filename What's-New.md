@@ -1,4 +1,8 @@
 
+**March 29, 2017**
+
+We now have a wiki page describing how to handle common function calls (both R and data system specific). Please edit as you hit new ones: https://github.com/JGCRI/gcamdata/wiki/Name-That-Function.
+
 **March 27, 2017**
 
 All output data has been added to the OLD data system, making it easier to run those scripts. Please pull ("Sync" in GitHub Desktop) your local repository.
