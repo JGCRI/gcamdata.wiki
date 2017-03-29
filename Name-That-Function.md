@@ -26,10 +26,14 @@ Careful here.
 
 # Data system-specific functions
 
-### `vecpaste`
+### `interpolate_and_melt`
+
+### `repeat_and_add_vector`
 
 ### `translate_to_full_table`
 
-Use `tidyr::complete` (Kate/Ben fill in details)
+This can be replaced by a call to `tidyr::complete` (Kate/Ben fill in details)
 
-### etc
+### `vecpaste`
+
+This should never be necessary. 
