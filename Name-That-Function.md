@@ -41,6 +41,8 @@ DATA_FRAME %>%
            fill = list(value = 0)) 
 ```
 
+(Note that instead of writing `tidyr::complete` you can also add `@importFrom tidyr complete` to the function's header, and then just use `complete`.)
+
 ### `vecpaste`
 
 This should never be necessary. 
