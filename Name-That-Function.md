@@ -32,13 +32,14 @@ Careful here.
 
 ### `translate_to_full_table`
 
-This can be replaced by a call to `tidyr::complete` 
+This can be replaced by a call to `tidyr::complete`. Here's code sample, in which every combination of region & commodity will be included, with missing values assigned to 0:
 
-Sample syntax: (The code snippet below will make sure every combination of region & commodity is included. Missing
-values will be assigned 0)
-
-DATA_FRAME %>% complete( GCAM_region_ID = unique( iso_GCAM_regID$GCAM_region_ID),                                             
-                         GCAM_commodity = unique( FAO_ag_items_cal_SUA$GCAM_commodity ), fill = list( value = 0 ) ) 
+```R
+DATA_FRAME %>% 
+  complete(GCAM_region_ID = unique(iso_GCAM_regID$GCAM_region_ID),                                             
+           GCAM_commodity = unique(FAO_ag_items_cal_SUA$GCAM_commodity),
+           fill = list(value = 0)) 
+```
 
 ### `vecpaste`
 
