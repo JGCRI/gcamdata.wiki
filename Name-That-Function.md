@@ -16,6 +16,10 @@ It depends. For matching GCAM region IDs, and any other operation where you want
 
 Use `left_join` if it's OK for `NA` values to appear after the join (i.e., you know that everything might not match).
 
+Use `inner_join` if you want only the rows that are common to the two data sets (i.e., rows that appear in one data set but not the other will be dropped).
+
+Use `semi_join` if you want to filter a data set to the rows that have matches in another data set, but you don't actually want to add the data from the other data set.  You can think of this as a generalization of the `%in%` operator.  A row is "in" the other data frame if it has a match.
+
 Other cases?
 
 ### `merge`
@@ -45,4 +49,4 @@ DATA_FRAME %>%
 
 ### `vecpaste`
 
-This should never be necessary. 
+This should never be necessary. Apart from the fact that the `collapse` argument to `paste` does this for you, `vecpaste` in the current code base is almost invariably used in conjunction with `match` to find corresponding rows in two data frames.  Use one of the `join` functions above instead.
