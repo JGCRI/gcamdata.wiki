@@ -16,7 +16,7 @@ Please compress any file larger than ~1 MB (giving it either a `.zip` or `.gz` e
 All CSV input files should have a header that looks something like this:
 
 ```
-# File: filename
+# File: filename [REQUIRED]
 # Title: Title of dataset [REQUIRED]
 # Units: Units [REQUIRED]
 # Comments: Comments, may be multiline
@@ -25,13 +25,16 @@ All CSV input files should have a header that looks something like this:
 (data starts here)
 ```
 
+You may use "Unit" or "Units"; "Comments" or "Description"; and "Reference", "References", "Source", or "Sources".
+
 ### Units
 
 If the data in this source file all have one unit, that unit should be provided as noted above. Some other situations that may be encountered are noted below and how they should be abbreviated:
 
 Unit or situation | Example 'Units' entry
 ----------------- | -----------------------
-No units          | Unitless
+No units          | NA or None
+Unitless          | Unitless
 Variables with more than one unit in the same table  | Mt for 'x', USD1990 for 'y'
 Units given as a column (or perhaps row) in the csv table     | Units-in-table
 
