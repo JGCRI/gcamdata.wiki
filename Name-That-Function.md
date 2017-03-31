@@ -49,4 +49,11 @@ DATA_FRAME %>%
 
 ### `vecpaste`
 
-This should never be necessary. Apart from the fact that the `collapse` argument to `paste` does this for you, `vecpaste` in the current code base is almost invariably used in conjunction with `match` to find corresponding rows in two data frames.  Use one of the `join` functions above instead.
+This should never be necessary. Apart from the fact that the `collapse` argument to `paste` does this for you, `vecpaste` in the current code base is almost invariably used in conjunction with `match` to find corresponding rows in two data frames.  Use one of the `join` functions above instead. Example from `LA100.0_LDS_preprocessing`:
+
+```R
+# This used to be a complicated vecpaste call
+L100.LDS_ag_HA_ha %>%
+  semi_join(L100.LDS_ag_prod_t, by = c("iso", aglu.GLU, "GTAP_crop")) ->
+  L100.LDS_ag_HA_ha
+```
