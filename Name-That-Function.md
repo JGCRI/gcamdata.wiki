@@ -20,7 +20,7 @@ If there are multiple potential matches, and you want only the first one (i.e. r
 ```R
 y %>%
   distinct(join_var, .keep_all = TRUE) %>%
-  left_join(x, ., by = "join_var")
+  right_join(x, by = "join_var")
 ```
 ...where `x` and `y` are two data frames. Note that here `join_var` can be one or multiple variables.
 
