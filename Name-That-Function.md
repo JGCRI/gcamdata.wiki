@@ -34,6 +34,8 @@ Careful here.
 
 ### `repeat_and_add_vector`
 
+The new function is called `repeat_add_columns` and can operate in a pipeline, e.g. `x %>% repeat_add_vector(y)`.
+
 ### `translate_to_full_table`
 
 This can be replaced by a call to `tidyr::complete`. Here's code sample, in which every combination of region & commodity will be included, with missing values assigned to 0:
