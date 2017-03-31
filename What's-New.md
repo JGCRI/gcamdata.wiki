@@ -1,5 +1,7 @@
 **March 31, 2017**
 
+We have a new function `repeat_add_vector` that should be used in place of `repeat_and_add_vector` in the original data system.
+
 The DSR function `left_join_error_no_match` should be used if you want to look up data in `b` based on data in `a`, and there should be exactly one match for each entry in `a`.
 
 **March 29, 2017**
