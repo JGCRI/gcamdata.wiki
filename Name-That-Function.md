@@ -16,6 +16,14 @@ It depends. For matching GCAM region IDs, and any other operation where you want
 
 Use `left_join` if it's OK for `NA` values to appear after the join (i.e., you know that everything might not match).
 
+If there are multiple potential matches, and you want only the first one (i.e. replicate the behavior of R's `match`):
+```R
+y %>%
+  distinct(join_var, .keep_all = TRUE) %>%
+  left_join(x, ., by = "join_var")
+```
+...where `x` and `y` are two data frames. Note that here `join_var` can be one or multiple variables.
+
 Use `inner_join` if you want only the rows that are common to the two data sets (i.e., rows that appear in one data set but not the other will be dropped).
 
 Use `semi_join` if you want to filter a data set to the rows that have matches in another data set, but you don't actually want to add the data from the other data set.  You can think of this as a generalization of the `%in%` operator.  A row is "in" the other data frame if it has a match.
