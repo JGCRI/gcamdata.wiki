@@ -1,3 +1,7 @@
+**April 3, 2017**
+
+New pipeline helper functions: `change_iso_code` and `standardize_iso`.
+
 **March 31, 2017**
 
 We have a new function `repeat_add_vector` that should be used in place of `repeat_and_add_vector` in the original data system.
