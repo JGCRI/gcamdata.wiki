@@ -37,7 +37,10 @@ TODO
 
 ### Data documentation
 
-TODO
+Input csv files are required to be documented as described here:
+https://github.com/JGCRI/gcamdata/wiki/Input-Files
+
+TODO - Other types of data
 
 ```R
   # Convert to long form, filter to historical years, convert units
