@@ -1,3 +1,7 @@
+April 5, 2017
+
+New information on using temporary 'data injection' data: https://github.com/JGCRI/gcamdata/wiki/Chunk-Inputs-and-Globals.
+
 **April 3, 2017**
 
 New pipeline helper functions: `change_iso_code` and `standardize_iso`.
