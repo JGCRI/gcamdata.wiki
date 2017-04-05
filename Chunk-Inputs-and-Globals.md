@@ -33,4 +33,17 @@ In this case, the chunk needs three inputs before it can run: One (`L100.gdp_mil
 
 Data files should be put in to `inst/exdata/`, following the existing folder structure there. Any file larger than ~1 MB should be compressed. More information on input files and their documentation can be found on [[this page|Input Files]]. 
 
+### Temporary 'injection' data
 
+Because the data system chunks frequently depend on data produced by other chunks, there's a dependency constraint (see graphic on the main page of the repo). To work around this problem, i.e. allow folks to translate chunks in any order, we have a 'data injection' mechanism. This simply means that what _will_ be an input from another chunk is _temporarily_ treated as a file input, i.e. we use the old data system data. In this case, we frequently need to do a little transformation on the temporary data that will be taken out later, when the chunk is 'stitched' together with the upstream chunk. Most frequently, data that's in wide-X format (wide, with X's in front of the years) should be reshaped. For example:
+
+```R
+# We see from the 'temp-data-inject/' prefix that this is a temporary data injection
+get_data(all_data, "temp-data-inject/L122.LC_bm2_R_HarvCropLand_Yh_GLU") %>%
+      # The following two lines of code will be removed later, when we're using 'real' data
+      gather(year, value, -GCAM_region_ID, -Land_Type, -GLU) %>%   # reshape
+      mutate(year = as.integer(substr(year, 2, 5))) ->   # change Xyear to year
+      L122.LC_bm2_R_HarvCropLand_Yh_GLU
+
+# From here, the code proceeds as normal.
+```
