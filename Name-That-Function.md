@@ -59,7 +59,7 @@ DATA_FRAME %>%
            fill = list(value = 0)) 
 ```
 
-_**Please make sure to `ungroup()` data before using `complete`. Otherwise, `complete` will duplicate rows.**_
+_**Make sure to `ungroup()` data before using `complete`. Otherwise, `complete` will duplicate rows.**_
 
 (Note that instead of writing `tidyr::complete` you can also add `@importFrom tidyr complete` to the function's header, and then just use `complete`.)
 
