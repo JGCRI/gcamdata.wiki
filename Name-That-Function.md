@@ -46,7 +46,7 @@ Careful here.
 
 ### `repeat_and_add_vector`
 
-The new function is called `repeat_add_columns` and can operate in a pipeline, e.g. `x %>% repeat_add_vector(y)`.
+The new function is called `repeat_add_columns` and can operate in a pipeline, e.g. `x %>% repeat_add_columns(y)`.
 
 ### `translate_to_full_table`
 
