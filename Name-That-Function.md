@@ -6,6 +6,10 @@ When you hit this function, do this...
 
 Use `gather` and `spread` respectively, BUT note that many data reshapes are unnecessary in the new data system.
 
+### `rbind` and `cbind`
+
+Use `bind_rows` and `bind_cols` instead.
+
 ### `aggregate`
 
 Use `group_by` and `summarise`
