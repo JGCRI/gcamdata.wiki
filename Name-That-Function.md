@@ -47,6 +47,9 @@ Careful here.
 ### `repeat_and_add_vector`
 
 The new function is called `repeat_add_columns` and can operate in a pipeline, e.g. `x %>% repeat_add_columns(y)`.
+`repeat_add_columns(tibble::tibble(c("IRR","RFD") )) %>%
+       rename(Irr_Rfd=`c("IRR","RFD")`)`
+CH, CL, AS came up with this!
 
 ### `translate_to_full_table`
 
