@@ -227,6 +227,7 @@ Build, reload, run the driver, run the tests...hurray! We pass!
 Make sure the code has good [[Documentation]].
 
 Remove the `@export` tag from the function header and rebuild the documentation (`Build -> Document`).
+Don't remove `@export` until all tests are passed.
 
 ### 15. Have an idea for a future improvement?
 
