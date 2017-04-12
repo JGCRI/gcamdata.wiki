@@ -50,7 +50,7 @@ The new function is called `repeat_add_columns` and can operate in a pipeline, e
 
 CH, CL, AS came up with this below:
 `repeat_add_columns(tibble::tibble(c("IRR","RFD") )) %>%
-       rename(Irr_Rfd=`c("IRR","RFD")`)`
+       rename(Irr_Rfd= <insert backtick here>c("IRR", <insert space here!> "RFD")<insert backtick here>)`
 
 
 ### `translate_to_full_table`
