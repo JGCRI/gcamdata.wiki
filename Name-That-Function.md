@@ -48,9 +48,16 @@ Careful here.
 
 The new function is called `repeat_add_columns` and can operate in a pipeline, e.g. `x %>% repeat_add_columns(y)`.
 
-CH, CL, AS came up with this below:
-`repeat_add_columns(tibble::tibble(c("IRR","RFD") )) %>%
-       rename(Irr_Rfd= <insert backtick here>c("IRR", <insert space here!> "RFD")<insert backtick here>)`
+Specifically, if the old call is
+ `repeat_and_add_vector(x, name_of_new_column, y)`
+you will likely need to implement as `x %>% repeat_add_columns(tibble::tibble(name_of_new_column = y) )`
+The `tibble::tibble` is often required because the new column, `y`, is usually a vector like 
+`c("CH4","N2O","NMVOC","NOx","SO2","CO","VOC")' ;
+ in this case, leaving out the conversion to `tibble` will cause an error.
+
+`x %>% repeat_add_columns(name_of_new_column = tibble::tibble(y) )` 
+and `x %>% repeat_add_columns(name_of_new_column , tibble::tibble(y) )` 
+will both also lead to errors.
 
 
 ### `translate_to_full_table`
