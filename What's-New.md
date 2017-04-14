@@ -1,3 +1,7 @@
+**April 14, 2017**
+
+We have a new `gdp_deflator(year, base_year)` function that replaces all the `conv_xxxx_xxxx_USD` constants for dollar conversions. See https://github.com/JGCRI/gcamdata/issues/243.
+
 **April 5, 2017**
 
 New information on using temporary 'data injection' data: https://github.com/JGCRI/gcamdata/wiki/Chunk-Inputs-and-Globals.
