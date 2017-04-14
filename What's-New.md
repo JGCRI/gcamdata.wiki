@@ -13,6 +13,7 @@ New pipeline helper functions: `change_iso_code` and `standardize_iso`.
 **March 31, 2017**
 
 We have a new function `repeat_add_vector` that should be used in place of `repeat_and_add_vector` in the original data system.
+*April 14, 2017* - repeat_add_columns is the function for repeat_and_add_vector.  See name that function
 
 The DSR function `left_join_error_no_match` should be used if you want to look up data in `b` based on data in `a`, and there should be exactly one match for each entry in `a`.
 
