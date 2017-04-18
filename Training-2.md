@@ -39,6 +39,7 @@ To run the chunk follow these steps:
 * Set the working directory to this (`Session -> Set Working Directory -> To Files Pane Location`)
 * Type `ENERGYPROC_DIR <- getwd()` on the command line
 * Source the code
+* Find the output (that you're replicating in the new system) copy it and put it into the new data system for testing.  Put the old output in the new system in gcamdata/tests/testthat/comparison_data in the appropriate folder (ie emissions, aglu, energy etc.)
 
 ### 7. Enable and run the chunk in the new system
 
