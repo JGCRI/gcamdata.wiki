@@ -1,6 +1,9 @@
 **April 21, 2017**
 
-A new `get_water_inputs_for_mapping` function is available for all water-related code chunks. Use in a pipeline by `x %>% mutate(y = get_water_inputs_for_mapping(., water_mapping))`.
+A new `get_water_inputs_for_mapping` function is available for all water-related code chunks. Use in a pipeline by 
+```R
+x %>% mutate(y = get_water_inputs_for_mapping(water_sector, water_type, water_mapping, GLU))  # GLU is optional
+```
 
 **April 14, 2017**
 
