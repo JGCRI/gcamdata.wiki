@@ -1,3 +1,7 @@
+**April 21, 2017**
+
+A new `get_water_inputs_for_mapping` function is available for all water-related code chunks. Use in a pipeline by `x %>% mutate(y = get_water_inputs_for_mapping(., water_mapping))`.
+
 **April 14, 2017**
 
 We have a new `gdp_deflator(year, base_year)` function that replaces all the `conv_xxxx_xxxx_USD` constants for dollar conversions. See https://github.com/JGCRI/gcamdata/issues/243.
