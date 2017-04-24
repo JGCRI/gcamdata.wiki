@@ -42,6 +42,10 @@ Careful here.
 
 # Data system-specific functions
 
+### `get_water_inputs_for_mapping`
+
+This is now called `set_water_input_name`.
+
 ### `interpolate_and_melt`
 
 ### `repeat_and_add_vector`
