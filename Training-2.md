@@ -37,7 +37,7 @@ Search, or look through the list of pre-generated chunks.
 To run the chunk follow these steps:
 * Change the Files pane to `energy-processing-code/` (i.e., go up one level)
 * Set the working directory to this (`Session -> Set Working Directory -> To Files Pane Location`)
-* Type `ENERGYPROC_DIR <- getwd()` on the command line
+* Type `ENERGYPROC_DIR <- getwd()` on the command line (Note if you are running a different script, you may have to set a different directory variable. An error message will indicate what variable you will need to set.)
 * Source the code
 * Find the output (that you're replicating in the new system) copy it and put it into the new data system for testing.  Put the old output in the new system in gcamdata/tests/testthat/comparison_data in the appropriate folder (ie emissions, aglu, energy etc.)
 
