@@ -13,6 +13,18 @@ The new GCAM Data System includes extensive and automatic [testing](https://en.w
 * Use correctly-formatted globals.
 * Product outputs that are identical to the old (current) data system. This is discussed in more detail [[here|Output Verification]].
 
+**HINT:** Some code chunks, such as timeshift (as of 5/20/17) are slow and you can temporarily remove them from testing by as follows:
+
+To remove timeshift from testing, insert a new line 12 into `tests/testthat/test_timeshift.R`
+
+`test_that("chunks handle timeshift", {`
+
+`    skip("skip")`
+
+`   hy <- HISTORICAL_YEARS`
+
+Note that you will need to revert to remove this change before you make your pull request.
+
 ## **No code is accepted into the new data system unless it passes all tests.**
 
 You can invoke all the tests on your machine, _before_ [[submitting a PR|Submitting a Pull Request]]:
