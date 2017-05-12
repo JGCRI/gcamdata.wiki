@@ -1,3 +1,9 @@
+# Not a "Fail" but a problem that keeps you from even getting to the point of being able to fail: 
+Covered in PR https://github.com/JGCRI/gcamdata/pull/390.
+The line `mutate(value = value / first(value, order_by = year))` worked fine on BBL's machine (Mac). However, despite passing local Test Package and Check Package, once BBL opened the PR, the Travis tests failed via the driver aborting when trying to run the chunk (Mac and Linux). 
+ACS checked out branch, had same issue (PC). Determined it was the `order_by = year` argument in `first()`. Fixed by removing `order_by = year` and adding a line `arrange(year)` before the `mutate` in question. Driver runs on ACS machine, Test and Check pass fine. Travis tests pass.
+
+
 # Failed -------------------
 
 ### Failure: matches old data system output (@test_oldnew.R#XX) ----------------- length(oldf) == 1 isn't true. Either zero, or multiple, comparison datasets found for XXXX.csv
