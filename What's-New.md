@@ -1,3 +1,7 @@
+**May 15, 2017**
+
+New "Hints for Speed" wiki page: https://github.com/JGCRI/gcamdata/wiki/Hints-for-speed
+
 **April 21, 2017**
 
 A new `get_water_inputs_for_mapping` function is available for all water-related code chunks. Use in a pipeline by 
