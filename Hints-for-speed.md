@@ -4,5 +4,5 @@ Speed isn't everything, but we do care about it. Ways to make your code run fast
 * Try to filter data sets as early as you can in the pipeline. The computational complexity of everything you do scales with the size of the data.
 * Cross-products dramatically increase the size of the data, and therefore the complexity of everything you do to it afterward. If you have to complete a data set, try to do so as late in the process as possible. In particular, it is better to interpolate missing years on the final product, rather than interpolating at the beginning and carrying the interpolated data through the entire process.
 * Recognize common or repeated operations and do them only once, storing the results for reuse, rather than recalculating them.
-* For very large tables (a few hundred thousand rows or more), there is now a fast_left_join function that uses a different library to do the join. (We should probably consider a similar wrapper for large grouped operations, but I haven't done that yet.)
+* For very large tables (a few hundred thousand rows or more), there is now a fast_left_join function that uses a different library to do the join.
 * Use `replace_na()`, which is _much_ faster than using `mutate` + `if_else` in combination.
