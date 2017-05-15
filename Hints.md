@@ -1,1 +1,0 @@
-If you find yourself using `tidyr::complete` and its inclusion immediately slows down the driver, it may be working in groups. If the groups are not actually necessary for the pipeline, try adding `ungroup()` at the beginning of the pipeline / before the call to `tidyr::complete`.

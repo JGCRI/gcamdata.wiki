@@ -1,0 +1,8 @@
+Speed isn't everything, but we do care about it. Ways to make your code run faster:
+
+* Grouped operations are very expensive. Avoid them where possible. Leaving the grouping on a tbl_df will often trigger grouped operations, so make sure to call ungroup when you're done with a necessary grouped operation. In particular, if you find yourself using `tidyr::complete` and its inclusion immediately slows down the driver, it may be working in groups. If the groups are not actually necessary for the pipeline, try adding `ungroup()` at the beginning of the pipeline / before the call to `tidyr::complete`.
+* Try to filter data sets as early as you can in the pipeline. The computational complexity of everything you do scales with the size of the data.
+* Cross-products dramatically increase the size of the data, and therefore the complexity of everything you do to it afterward. If you have to complete a data set, try to do so as late in the process as possible. In particular, it is better to interpolate missing years on the final product, rather than interpolating at the beginning and carrying the interpolated data through the entire process.
+* Recognize common or repeated operations and do them only once, storing the results for reuse, rather than recalculating them.
+* For very large tables (a few hundred thousand rows or more), there is now a fast_left_join function that uses a different library to do the join. (We should probably consider a similar wrapper for large grouped operations, but I haven't done that yet.)
+* Use replace_na(), which is 10x as fast as mutate(x = if_else(is.na(x), ...))
