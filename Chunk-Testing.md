@@ -25,6 +25,14 @@ To remove timeshift from testing, insert a new line 12 into `tests/testthat/test
 
 Note that you will need to revert to remove this change before you make your pull request.
 
+**HINT:** As the data system outputs get larger, it takes more and more time for RStudio to Build and Reload, because it's saving and restoring your R workspace each time. One slick way around this is to save only the outputs you need to run the chunk you're working on:
+
+```R
+driver() -> x
+x <- x[my_chunk("DECLARE_INPUTS")]
+# From here on, proceed with my_chunk("MAKE", x) as normal
+```
+
 ## **No code is accepted into the new data system unless it passes all tests.**
 
 You can invoke all the tests on your machine, _before_ [[submitting a PR|Submitting a Pull Request]]:
