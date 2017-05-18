@@ -17,11 +17,11 @@ The new GCAM Data System includes extensive and automatic [testing](https://en.w
 
 To remove timeshift from testing, insert a new line 12 into `tests/testthat/test_timeshift.R`
 
-`test_that("chunks handle timeshift", {`
-
-`    skip("skip")`
-
-`   hy <- HISTORICAL_YEARS`
+```R
+test_that("chunks handle timeshift", {
+    skip("skip")`
+    hy <- HISTORICAL_YEARS`
+```
 
 Note that you will need to revert to remove this change before you make your pull request.
 
