@@ -95,7 +95,7 @@ L100.LDS_ag_HA_ha %>%
 The `EDGAR_nation` file mapped the ISO codes used in the EDGAR data to the ISO codes used in the `iso_GCAM_regID` mapping. Essentially, this file did two things: (1) switched from capital to lower case and (2) changed the Romania iso code from its current (`rou`) to its pre-2002 value (`rom`). Instead of using this file, we are now making these changes explicit. If you have a chunk that uses `EDGAR_nation`, you should use the following three lines of code to go from EDGAR iso to GCAM_region_ID:
 
 ```
-mutate( iso = tolower( ISO_A3 ), ISO_A3 = NULL ) %>%
+standardize_iso(col = ISO_A3) %>%
       change_iso_code('rou', 'rom') %>%
       left_join(iso_GCAM_regID, by = "iso")
 ```
