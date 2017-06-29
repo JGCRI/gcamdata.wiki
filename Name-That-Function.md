@@ -99,3 +99,15 @@ standardize_iso(col = "ISO_A3") %>%
       change_iso_code('rou', 'rom') %>%
       left_join(iso_GCAM_regID, by = "iso")
 ```
+
+### set_water_input_name
+### rename_SO2
+### get_logit_fn_tables
+### write_to_all_regions
+### set_traded names
+### set_years
+### add_node_leaf_names
+### append_GLU
+### replace_GLU
+
+These are all defined in `module-helpers.R`. Note that in some cases the parameters required, and/or their names, may vary slightly from the original versions!
