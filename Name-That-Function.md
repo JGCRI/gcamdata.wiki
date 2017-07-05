@@ -104,9 +104,9 @@ standardize_iso(col = "ISO_A3") %>%
 ### rename_SO2
 ### get_logit_fn_tables
 
-While translating most Level 2 data files developers may find calls to a function `get_logit_fn_tables` as well as perhaps looping over it's return value or chunk output declarations that were automatically generated as something such as "L203.SectorLogitTables[[ curr_table ]]$data" which clearly isn't right.  What to do with these?  Well the old data system function `get_logit_fn_tables` would generate a list of tables that was closely related to some other table that had logit exponents such as `L203.Supplysector_demand`.  We could have replicated all of this sort of behavior in gcamdata however luckily there was a much cleaner solution to avoid most of this.
+While translating most Level 2 data files developers may find calls to a function `get_logit_fn_tables` as well as perhaps looping over it's return value or chunk output declarations that were automatically generated as something such as `L203.SectorLogitTables[[ curr_table ]]$data` which clearly isn't right.  What to do with these?  Well the old data system function `get_logit_fn_tables` would generate a list of tables that was closely related to some other table that had logit exponents such as `L203.Supplysector_demand`.  We could have replicated all of this sort of behavior in gcamdata however luckily there was a much cleaner solution to avoid most of this.
 
-Mostly it involves deleting all of the code associated with `get_logit_fn_tables` and it's resulting tables.  The following is a "diff" showing an example of how `zchunk_L203.demand_input.R` was changed from it's template to accommodate the new solution for `get_logit_fn_tables` in gcamdata.  It can be used as guidance for converting your chunk.  For those not familiar with diff files the basics are that lines that start with a `<` indicates the old lines of code (from the automatically generated chunk template) and `>` indicates what those lines were changed to.
+Mostly it involves deleting all of the code associated with `get_logit_fn_tables` and it's resulting tables.  The following is a "diff" showing an example of how `zchunk_L203.demand_input.R` was changed from it's template to accommodate the new solution for `get_logit_fn_tables` in gcamdata.  It can be used as guidance for converting your chunk.  For those not familiar with diff files the basics are that lines that start with a `-` indicates the old lines of code (from the automatically generated chunk template) and `+` indicates what those lines were changed to.
 
 ```diff
 diff --git a/R/zchunk_L203.demand_input.R b/R/zchunk_L203.demand_input.R
@@ -214,20 +214,20 @@ The other change will be in the "batch XML chunk" such as in `zchunk_batch_deman
 
 ```R
 create_xml("demand_input.xml") %>%
-add_xml_data(L203.Supplysector_demand,"Supplysector") %>%
+  add_xml_data(L203.Supplysector_demand,"Supplysector") %>%
 ```
 You would instead use a specialized add xml function:
 
 ```R
 create_xml("demand_input.xml") %>%
-add_logit_tables_xml(L203.Supplysector_demand,"Supplysector") %>%
+  add_logit_tables_xml(L203.Supplysector_demand,"Supplysector") %>%
 ```
 
 In addition you may need to double check the proper header to use from the old data system for instance for the subsector we had earlier in the Level 2 processing file (the third argument):
 
 ```R
 L203.SubsectorLogitTables <- get_logit_fn_tables( A_demand_subsector, names_SubsectorLogitType,
-base.header="SubsectorLogit_", include.equiv.table=F, write.all.regions=T )
+    base.header="SubsectorLogit_", include.equiv.table=F, write.all.regions=T )
 ```
 
 While the corresponding table `L203.SubsectorAll_demand` was written to XML using a different header later in the Level 2 processing file (the second argument):
@@ -245,14 +245,14 @@ Note failure to use the `add_logit_tables_xml` will result in XML that looks lik
 
 ```xml
 <dummy-logit-tag>
-<logit-exponent fillout="1" year="1975">0</logit-exponent>
+  <logit-exponent fillout="1" year="1975">0</logit-exponent>
 </dummy-logit-tag>
 ```
 
 Instead of something like:
 ```xml
 <relative-cost-logit>
-<logit-exponent fillout="1" year="1975">0</logit-exponent>
+  <logit-exponent fillout="1" year="1975">0</logit-exponent>
 </relative-cost-logit>
 ```
 
