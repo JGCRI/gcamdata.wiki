@@ -12,6 +12,6 @@ Normally, you should never have to deal with the driver, except by invoking it:
 # run the driver, building all inputs
 driver()
 
-# run it quietly, saving all outputs
-x <- driver(quiet = TRUE)
+# run it quietly, saving the input for a chunk you're working on
+x <- driver(quiet = TRUE, stop_before = "my_chunk_name")
 ```
