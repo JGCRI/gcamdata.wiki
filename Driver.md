@@ -18,7 +18,7 @@ x <- driver(quiet = TRUE, stop_before = "my_chunk_name")
 # Full example for an existing chunk
 driver(stop_before = "module_aglu_LA100.FAO_downscale_ctry") -> x
 debug(gcamdata:::module_aglu_LA100.FAO_downscale_ctry)
-gcamdata:::module_aglu_LA100.FAO_downscale_ctry("MAKE", x
+gcamdata:::module_aglu_LA100.FAO_downscale_ctry("MAKE", x)
 
 # Examine a chunk's outputs
 driver(stop_after = "module_aglu_LA100.FAO_downscale_ctry") -> x
