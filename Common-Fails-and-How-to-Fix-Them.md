@@ -20,3 +20,6 @@ When `HISTORICAL_YEARS` and/or `FUTURE_YEARS` are shifted, the tables being join
 
 ### Warning: parsing failures when reading in a file
 This is a failure of `readr:read_csv`. There's some column(s) that looks like an integer for the first 1000+ rows, but then has decimal places. Whatever that column is, change the first row's value to add a ".0". (Hint: you can highlight multiple cells in Excel and click "increase decimal," which is handy if there are many of them.) This will force `read_csv` to see it as a float, not an integer (it's scanning only the first 1000 lines to determine column types). Or re-sort the file in some way so that a decimal value is that column is within the first 1000 rows. More info if you're interested: https://github.com/tidyverse/readr/issues/645.
+
+### Error: `get_data` in debug mode after running the driver
+This error was thrown due to calling `stop_after_mychunk`.  If you want to debug your chunk, you need to `stop_before_yourchunk`, so that you ONLY have the chunk inputs. `stop_after_yourchunk` assumes your chunk runs and produces outputs. 
