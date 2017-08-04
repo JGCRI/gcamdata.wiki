@@ -4,9 +4,9 @@ New "Hints for Speed" wiki page: https://github.com/JGCRI/gcamdata/wiki/Hints-fo
 
 **April 21, 2017**
 
-A new `get_water_inputs_for_mapping` function is available for all water-related code chunks. Use in a pipeline by 
+A new `get_water_inputs_for_mapping` function is available for all water-related code chunks (now named `set_water_input_name`). Use in a pipeline by 
 ```R
-x %>% mutate(y = get_water_inputs_for_mapping(water_sector, water_type, water_mapping, GLU))  # GLU is optional
+x %>% mutate(y = set_water_input_name(water_sector, water_type, water_mapping, GLU))  # GLU is optional
 ```
 
 **April 14, 2017**
