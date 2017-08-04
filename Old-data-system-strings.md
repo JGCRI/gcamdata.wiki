@@ -244,6 +244,7 @@ rsrc | resource
 S | by system (mixed, pastoral)
 S | by sector
 Scen | scenario
+Sepa | EPA sectors
 serv | service, generally for the buildings sector
 shell | building shell
 Shrub | Shrubland
