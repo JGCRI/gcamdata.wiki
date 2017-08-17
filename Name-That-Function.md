@@ -47,6 +47,36 @@ Careful here.
 This is now called `set_water_input_name`.
 
 ### `interpolate_and_melt`
+This method was used in the old data system to call `gcam_interp` and then melt the results.  Users should just call `gather` themselves instead of relying on this method to melt.  With regards to the rest of the functionality please consult the section on `gcam_interp`.
+
+### `gcam_interp`
+This method was used to fill out values in all requested years which were represented in the data given to the method in a "wide" format with each year in it's own column.  The method used to control how missing data was filled in by the `rule=` parameter.  The following values were supported:
+1. Linearly interpolate (no extrapolation)
+2. Linearly interpolate or extrapolate for values outside the range of values which were specified.
+3. Linearly interpolate for values inside the range of values which were specified and extrapolate using a exponential decay function.
+
+For rules 1 and 2 users can now use the pipeline helper `approx_fun` within a pipeline that gathers their assumptions data, for instance:
+```R
+# Interpolate the GCAM population data to all historical and future years
+GCAM3_population %>%
+  complete(nesting(region_GCAM3), year = c(year, HISTORICAL_YEARS, FUTURE_YEARS)) %>%
+  arrange(region_GCAM3, year) %>%
+  group_by(region_GCAM3) %>%
+  mutate(value = approx_fun(year, value)) %>%
+  filter(year %in% c(HISTORICAL_YEARS, FUTURE_YEARS)) ->
+  L101.Pop_thous_GCAM3_RG3_Y
+```
+
+Since rule 3 is significantly more complicated it was added as a module helper called `fill_exp_decay_extrapolate` and will do a lot of the pipeline processing for you so can you start by giving it the wide assumptions data and the years needed to be ensured that are filled in:
+```R
+A23.globaltech_capital %>%
+  fill_exp_decay_extrapolate(c(HISTORICAL_YEARS, FUTURE_YEARS)) %>%
+  rename(value=capital.cost) ->
+  L223.globaltech_capital
+```
+
+See `?approx_fun` and `?fill_exp_decay_extrapolate` for more details on how to use those function.
+
 
 ### `repeat_and_add_vector`
 
