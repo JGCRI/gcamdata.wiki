@@ -12,7 +12,7 @@ Use `bind_rows` and `bind_cols` instead.
 
 ### `aggregate`
 
-Use `group_by` and `summarise`
+Use `group_by` and `summarise`. **NOTE** that by default `aggregate` drops NA values in its grouping variables, while `summarise` does not!
 
 ### `match`
 
