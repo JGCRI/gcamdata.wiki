@@ -1,3 +1,9 @@
+**September 19, 2017**
+
+Note that dplyr 0.7 has a number of different behaviors than the 0.5 version we've been using. One example: `select` has gotten more flexible, so instead of having to write `select(one_of(c("x", "y")))` you can simply write `select("x", "y")`. (See https://github.com/JGCRI/gcamdata/issues/745.)
+
+HOWEVER following the principle of not switching horses midstream, please continue to use the 0.5 syntax for now, which also runs fine under v0.7.
+
 **May 15, 2017**
 
 New "Hints for Speed" wiki page: https://github.com/JGCRI/gcamdata/wiki/Hints-for-speed
