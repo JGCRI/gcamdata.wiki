@@ -12,6 +12,7 @@ The new GCAM Data System includes extensive and automatic [testing](https://en.w
 * Correctly respond to messages.
 * Use correctly-formatted globals.
 * Product outputs that are identical to the old (current) data system. This is discussed in more detail [[here|Output Verification]].
+* *NEW** September 2017: the oldnew test also now verifies that the `GCAM_DATA_MAP` object, which is an _internal data object_ encapsulated with the gcamdata package, is up-to-date, i.e. that it reflects the current dependency structure of the package. (More detail can be found in [PR 751](https://github.com/JGCRI/gcamdata/pull/751).) **This is only tested on Travis.** So if your PR passes all tests on your machine, but fails oldnew on Travis, you probably need to re-run `data-raw/generate-package-data.R`, which will automatically update and save `GCAM_DATA_MAP`.
 
 **HINT:** Some code chunks, such as timeshift (as of 5/20/17) are slow and you can temporarily remove them from testing by as follows:
 
