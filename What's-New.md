@@ -1,3 +1,7 @@
+**September 24, 2017**
+
+We now have a `gcamusa.STATES` definition in `constants.R`. Please use when comparing/testing states.
+
 **September 19, 2017**
 
 Note that dplyr 0.7 has a number of different behaviors than the 0.5 version we've been using. One example: `select` has gotten more flexible, so instead of having to write `select(one_of(c("x", "y")))` you can simply write `select("x", "y")`. (See https://github.com/JGCRI/gcamdata/issues/745.)
