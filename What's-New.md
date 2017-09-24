@@ -1,5 +1,7 @@
 **September 24, 2017**
 
+The oldnew test now verifies that the `GCAM_DATA_MAP` object, a new _internal data object_ encapsulated with the gcamdata package, is up-to-date, i.e. that it reflects the current dependency structure of the package. (More detail can be found in [PR 751](https://github.com/JGCRI/gcamdata/pull/751).) **This is only tested on Travis.** So if your PR passes all tests on your machine, but fails oldnew on Travis, you probably need to re-run `data-raw/generate-package-data.R`, which will automatically update and save `GCAM_DATA_MAP`.
+
 We now have a `gcamusa.STATES` definition in `constants.R`. Please use when comparing/testing states.
 
 **September 19, 2017**
