@@ -1,3 +1,20 @@
+**November 16, 2017**
+
+There's a new helper function available, `gather_years(value_col = "value")`, that handles gather year columns and coercing the resulting `year` column to be integer. So instead of
+```R
+gather(year, value, matches(YEAR_PATTERN)) %>% 
+mutate(year = as.integer(year))
+```
+you can simply write
+```R
+gather_years %>%
+```
+If the value column needs another name, do `gather_years("coefficient")` for example.
+
+**November 13, 2017**
+
+The driver now enforces that all `year` columns in data objects must be numeric. A warning is issued if not.
+
 **September 24, 2017**
 
 The oldnew test now verifies that the `GCAM_DATA_MAP` object, a new _internal data object_ encapsulated with the gcamdata package, is up-to-date, i.e. that it reflects the current dependency structure of the package. (More detail can be found in [PR 751](https://github.com/JGCRI/gcamdata/pull/751).) **This is only tested on Travis.** So if your PR passes all tests on your machine, but fails oldnew on Travis, you probably need to re-run `data-raw/generate-package-data.R`, which will automatically update and save `GCAM_DATA_MAP`.
