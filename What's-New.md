@@ -1,6 +1,6 @@
 **November 16, 2017**
 
-There's a new helper function available, `gather_years(value_col = "value")`, that handles gather year columns and coercing the resulting `year` column to be integer. So instead of
+There's a new helper function available, `gather_years(value_col = "value")`, that handles gathering (reshaping) year columns and coercing the resulting `year` column to be integer. So instead of
 ```R
 gather(year, value, matches(YEAR_PATTERN)) %>% 
 mutate(year = as.integer(year))
