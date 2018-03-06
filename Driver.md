@@ -6,6 +6,7 @@ Located in `R/driver.R`, it:
 * Queries the chunks for their inputs requirements and outputs.
 * Runs the chunks one by one, feeding data from one to another.
 * Does extensive [[error checking|Chunk Testing]].
+* Writes the xml files
 
 Normally, you should never have to deal with the driver, except by invoking it:
 ```R
