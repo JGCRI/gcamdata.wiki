@@ -30,3 +30,10 @@ driver(return_data = "L210.TechCoef") -> x
 
 There are a number of other options: see `?driver`.
 
+The driver can also be used to generate the xml files. 
+```
+# gcamdata must be able to use Java to create the xml files and the driver must 
+# be set up so that it saves the xml files. 
+options(gcamdata.use_java = TRUE)
+driver(write_outputs = TRUE)
+```
