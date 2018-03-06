@@ -25,3 +25,24 @@ This is a failure of `readr:read_csv`. There's some column(s) that looks like an
 `Error in get_data(all_data, "common/iso_GCAM_regID") : 
   Data system: couldn't find common/iso_GCAM_regID`
 This error was thrown due to calling `stop_after_mychunk`.  If you want to debug your chunk, you need to `stop_before_yourchunk`, so that you ONLY have the chunk inputs. `stop_after_yourchunk` assumes your chunk runs and produces outputs. 
+
+### Error in add_title(., ...) : Not allowed to overwrite current title ...
+You may get this error message in a chunk where you generated a chunk output from the `Level 2` output of some other chunk, such as:
+```
+L270.CreditInput_elec %>%
+  select(-coefficient) ->
+  # Since none of the operations made any modifications to the actual data
+  # our new output retains a reference to the original, including it's meta
+  # data such as title!
+  L2233.DeleteCreditInput_elec
+```
+
+A work around is to force it to make a copy.  The simplest way is to include a call to `mutate` in the pipeline, even if it doesn't actually modify anything:
+```
+L270.CreditInput_elec %>%
+  # a mutate will force a copy and drop meta data from L270.CreditInput_elec
+  # which we do not care to bring along
+  mutate(sector.name = sector.name) %>%
+  select(-coefficient) ->
+  L2233.DeleteCreditInput_elec
+```
