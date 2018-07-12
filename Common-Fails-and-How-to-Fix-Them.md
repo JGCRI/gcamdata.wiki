@@ -50,3 +50,15 @@ L270.CreditInput_elec %>%
   select(-coefficient) ->
   L2233.DeleteCreditInput_elec
 ```
+
+### Timeshift failures
+
+This is most often because (i) a particular dataset is created that doesn't, under timeshift conditions, have all the necessary years, and then later (ii) something tried to `left_join_error_no_match` it. Boom! Fix it at the location of (i), i.e. upstream, by making sure all the necessary years are there (extrapolating if necessary). Here's an example from `module_energy_L232.industry`, which was causing a timeshift failure in `module_water_L232.water.demand.manufacturing` downstream:
+```R
+      # extrapolate to all model years if necessary
+      complete(nesting(region, GCAM_region_ID), year = MODEL_YEARS) %>%
+      arrange(region, GCAM_region_ID, year) %>%
+      group_by(region, GCAM_region_ID) %>%
+      mutate(calOutputValue = approx_fun(year, calOutputValue, rule = 2)) %>%
+      ungroup %>%
+```
