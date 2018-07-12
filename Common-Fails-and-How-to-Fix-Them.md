@@ -62,3 +62,5 @@ This is most often because (i) a particular dataset is created that doesn't, und
       mutate(calOutputValue = approx_fun(year, calOutputValue, rule = 2)) %>%
       ungroup %>%
 ```
+
+To run under timeshift conditions, for debugging and to examine intermediate products, uncomment the last lines in `constants.R`.
