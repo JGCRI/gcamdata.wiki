@@ -26,3 +26,4 @@ A word about pipelines: we aim to use these consistently and when it makes sense
 * Loops (this is not an ironclad prohibition, but should be very rare)
 * R's `ifelse` function - if necessary use `dplyr::if_else` instead
 * Any of R's `apply` family of functions, `rowMeans`, etc. (again, with rare exceptions) 
+* Successive `mutate()` calls. See [[Hints for speed]]
