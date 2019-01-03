@@ -6,7 +6,7 @@ The IEA data consist of two files:
 * `inst/extdata/energy/en_OECD.csv`
 * `inst/extdata/energy/en_nonOECD.csv`
 
-These are read by a single chunk in the data system, `module_energy_LA100.IEA_downscale_ctry`, which combines them and produces its output, the object `L100.IEA_en_bal_ctry_hist` (energy balances downscaled to 201 countries by iso code, FLOW, PRODUCT, and historical year). This object is used by four chunks immediately downstream:
+These are read by a single chunk in the data system, [module_energy_LA100.IEA_downscale_ctry](https://github.com/JGCRI/gcamdata/blob/master/R/zchunk_LA100.IEA_downscale_ctry.R), which combines them and produces its output, the object `L100.IEA_en_bal_ctry_hist` (energy balances downscaled to 201 countries by iso code, FLOW, PRODUCT, and historical year). This object is used by four chunks immediately downstream:
 
 * `module_energy_LA101.en_bal_IEA`
 * `module_energy_LA111.rsrc_fos_Prod`
@@ -44,7 +44,7 @@ You can access the package's prebuilt data via `gcamdata:::PREBUILT_DATA`.
 
 If you change how any of these early-stage chunks (the one that initially handles `en_OECD.csv` and `en_nonOECD.csv`, or its immediate downstream dependents) work, you'll need to follow several steps:
 1. If you're working with these chunks, you _must have the proprietary data installed_. Otherwise, the system will use its cached data and ignore your code changes.
-2. Your changed chunk will be issuing a warning about a mismatch between its output(s) and the prebuilt data, so re-run `generate_package_data.R`. This updates the internal package data, in particular the `PREBUILT_DATA` object that the `prebuilt_data()` calls above use. Note that if you're adding a _new_ chunk that uses IEA data, you'll need to add its output(s) here.
+2. Your changed chunk will be issuing a warning about a mismatch between its output(s) and the prebuilt data, so re-run [generate_package_data.R](https://github.com/JGCRI/gcamdata/blob/master/data-raw/generate_package_data.R). This updates the internal package data, in particular the `PREBUILT_DATA` object that the `prebuilt_data()` calls above use. Note that if you're adding a _new_ chunk that uses IEA data, you'll need to add its output(s) here.
 3. Rebuild the package. The driver should now run without warnings.
 4. The oldnew test will be failing. Update the [gcamdata.compmdata](https://github.com/JGCRI/gcamdata.compdata) package by copying your changed output(s) (from `./outputs` into the corresponding folder in `gcamdata.compdata`, and then re-running its `update-compdata.R` script. Rebuild `gcamdata.compdata`.
 5. Best practice: confirm that the driver runs and all tests pass both _with_ and _without_ the proprietary data.
