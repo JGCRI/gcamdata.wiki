@@ -6,14 +6,14 @@ The IEA data consist of two files:
 * `inst/extdata/energy/en_OECD.csv`
 * `inst/extdata/energy/en_nonOECD.csv`
 
-These are read by a single chunk in the data system, `module_energy_LA100.IEA_downscale_ctry`, which combines them a produces its output, the object `L100.IEA_en_bal_ctry_hist` (energy balances downscaled to 201 countries by iso code, FLOW, PRODUCT, and historical year). This object is used by four chunks immediately downstream:
+These are read by a single chunk in the data system, `module_energy_LA100.IEA_downscale_ctry`, which combines them and produces its output, the object `L100.IEA_en_bal_ctry_hist` (energy balances downscaled to 201 countries by iso code, FLOW, PRODUCT, and historical year). This object is used by four chunks immediately downstream:
 
 * `module_energy_LA101.en_bal_IEA`
 * `module_energy_LA111.rsrc_fos_Prod`
 * `module_energy_LA118.hydro`
 * `module_energy_LA121.oil`
 
-These each summarize and do various things with the IEA data, collectively producing nine objects that in turn flow to various downstream chunks.
+These each summarize the IEA data and do various operations, collectively producing nine objects that in turn flow to various downstream chunks. So far, so normal.
 
 ## What happens when IEA data are not available
 
@@ -31,10 +31,10 @@ At this point there's a `L100.IEA_en_bal_ctry_hist` object, but instead of being
     } else {
 ```
 
-So, if the IEA data aren't available, load (from the internal package data object) the chunk's outputs and send them back to the driver. These cached or _prebuilt_ data are saved in a binary format and thus guaranteed to be bit-for-bit identical to what we would have produced, had the IEA data been available.
+So, if the IEA data aren't available, we load (from the internal package data object) the chunk's outputs and send them back to the driver. These cached or _prebuilt_ data are saved in a binary format and thus guaranteed to be bit-for-bit identical to what we would have produced, had the IEA data been available.
 >Important point: when `module_energy_LA101.en_bal_IEA` and its kin 'really' generate their data, i.e. when the IEA data are available, they confirm that these objects match the cached versions exactly. If not, a warning is issued.
 
-**This seems like a lot of work. Why didn't we simply cache the IEA data in the package data?** Because it's proprietary, and we can't post it to GitHub, even in a binary format. We _can_, however, cache the one-step-downstream summarized objects.
+**This seems like a lot of work. Why didn't we simply cache the IEA data itself?** Because it's proprietary, and we can't post it to GitHub, even in a binary format. We _can_, however, cache the one-step-downstream summarized objects.
 
 In summary, through this mechanism the data system will produce numerically identical outputs, regardless of whether the proprietary IEA data are present or not. The only difference will be that some objects will be tagged with an additional comment: "** PRE-BUILT; RAW IEA DATA NOT AVAILABLE **".
 
@@ -42,8 +42,7 @@ In summary, through this mechanism the data system will produce numerically iden
 
 If you change how any of these early-stage chunks (the one that initially handles `en_OECD.csv` and `en_nonOECD.csv`, or its immediate downstream dependents) work, you'll need to follow several steps:
 1. If you're working with these chunks, you _must have the proprietary data installed_. Otherwise, the system will use its cached data and ignore your code changes.
-2. Your changed chunk will be issuing a warning about a mismatch between its output(s) and the prebuilt data, so re-run `generate_package_data.R`. This updates the internal package data, in particular the `PREBUILT_DATA` object that the `prebuilt_data()` calls above use.
+2. Your changed chunk will be issuing a warning about a mismatch between its output(s) and the prebuilt data, so re-run `generate_package_data.R`. This updates the internal package data, in particular the `PREBUILT_DATA` object that the `prebuilt_data()` calls above use. Note that if you're adding a _new_ chunk that uses IEA data, you'll need to add its output(s) here.
 3. Rebuild the package. The driver should now run without warnings.
 4. The oldnew test will be failing. Update the [gcamdata.compmdata](https://github.com/JGCRI/gcamdata.compdata) package by copying your changed output(s) (from `./outputs` into the corresponding folder in `gcamdata.compdata`, and then re-running its `update-compdata.R` script. Rebuild `gcamdata.compdata`.
 5. Best practice: confirm that the driver runs and all tests pass both _with_ and _without_ the proprietary data.
-
