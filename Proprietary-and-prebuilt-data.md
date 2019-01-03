@@ -1,4 +1,4 @@
-The GCAM Data System makes use of IEA proprietary data, and those can't be publicly posted online (i.e. in this repository). At the same time, GCAM and its data system are public, community models, and we want folks to be able to run them _without_ the IEA data. This page describes the solution currently in the data system, how's it's implemented, and things to be aware of.
+The GCAM Data System makes use of [IEA proprietary data](https://www.iea.org/statistics/balances/), and those can't be publicly posted online (i.e. in this repository). At the same time, GCAM and its data system are public, community models, and we want folks to be able to run them _without_ the IEA data. This page describes the solution currently in the data system, how's it's implemented, and things to be aware of.
 
 ## Proprietary data in the GCAM data system 
 
