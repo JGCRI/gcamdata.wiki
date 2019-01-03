@@ -40,4 +40,10 @@ In summary, through this mechanism the data system will produce numerically iden
 
 ## What to do if you change something
 
+If you change how any of these early-stage chunks (the one that initially handles `en_OECD.csv` and `en_nonOECD.csv`, or its immediate downstream dependents) work, you'll need to follow several steps:
+1. If you're working with these chunks, you _must have the proprietary data installed_. Otherwise, the system will use its cached data and ignore your code changes.
+2. Your changed chunk will be issuing a warning about a mismatch between its output(s) and the prebuilt data, so re-run `generate_package_data.R`. This updates the internal package data, in particular the `PREBUILT_DATA` object that the `prebuilt_data()` calls above use.
+3. Rebuild the package. The driver should now run without warnings.
+4. The oldnew test will be failing. Update the [gcamdata.compmdata](https://github.com/JGCRI/gcamdata.compdata) package by copying your changed output(s) (from `./outputs` into the corresponding folder in `gcamdata.compdata`, and then re-running its `update-compdata.R` script. Rebuild `gcamdata.compdata`.
+5. Best practice: confirm that the driver runs and all tests pass both _with_ and _without_ the proprietary data.
 
