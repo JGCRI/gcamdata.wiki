@@ -38,6 +38,8 @@ So, if the IEA data aren't available, we load (from the internal package data ob
 
 In summary, through this mechanism the data system will produce numerically identical outputs, regardless of whether the proprietary IEA data are present or not. The only difference will be that some objects will be tagged with an additional comment: "** PRE-BUILT; RAW IEA DATA NOT AVAILABLE **".
 
+You can access the package's prebuilt data via `gcamdata:::PREBUILT_DATA`.
+
 ## What to do if you change something
 
 If you change how any of these early-stage chunks (the one that initially handles `en_OECD.csv` and `en_nonOECD.csv`, or its immediate downstream dependents) work, you'll need to follow several steps:
