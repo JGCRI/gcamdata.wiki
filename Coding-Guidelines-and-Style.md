@@ -21,6 +21,7 @@ A word about pipelines: we aim to use these consistently and when it makes sense
 
 ### Things NOT to use
 
+The package tests will raise an error for all of these:
 * R's `match()` function
 * The `reshape` or `reshape2` packages (i.e. `melt` or `cast`)
 * Loops (this is not an ironclad prohibition, but should be very rare)
