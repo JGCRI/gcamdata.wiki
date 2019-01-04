@@ -2,7 +2,7 @@ The GCAM Data System makes use of [IEA proprietary data](https://www.iea.org/sta
 
 ## Proprietary data in the GCAM data system 
 
-The IEA data consist of two files:
+The 'raw' (see Note 1 below) IEA data consist of two files:
 * `inst/extdata/energy/en_OECD.csv`
 * `inst/extdata/energy/en_nonOECD.csv`
 
@@ -14,6 +14,8 @@ These are read by a single chunk in the data system, [module_energy_LA100.IEA_do
 * `module_energy_LA121.oil`
 
 These each summarize the IEA data and do various operations, collectively producing nine objects that in turn flow to various downstream chunks. So far, so normal.
+
+>Note 1: The raw IEA data files used by GCAM are flat file csv exports of the entire IEA energy balances databases. Data starts in 1960 for OECD countries and 1971 for non-OECD countries. Some cleanup of country names was performed to remove non-standard characters.
 
 ## What happens when IEA data are not available
 
@@ -32,13 +34,16 @@ At this point there's a `L100.IEA_en_bal_ctry_hist` object, but instead of being
 ```
 
 So, if the IEA data aren't available, we load (from the internal package data object) the chunk's outputs and send them back to the driver. These cached or _prebuilt_ data are saved in a binary format and thus guaranteed to be bit-for-bit identical to what we would have produced, had the IEA data been available.
->Important point: when `module_energy_LA101.en_bal_IEA` and its kin 'really' generate their data, i.e. when the IEA data are available, they confirm that these objects match the cached versions exactly. If not, a warning is issued.
 
-**This seems like a lot of work. Why didn't we simply cache the IEA data itself?** Because it's proprietary, and we can't post it to GitHub, even in a binary format. We _can_, however, cache the one-step-downstream summarized objects.
+**Important point**: when `module_energy_LA101.en_bal_IEA` and its kin 'really' generate their data, i.e. when the IEA data are available, they confirm that these objects match the cached versions exactly. If not, a warning is issued.
 
-In summary, through this mechanism the data system will produce numerically identical outputs, regardless of whether the proprietary IEA data are present or not. The only difference will be that some objects will be tagged with an additional comment: "** PRE-BUILT; RAW IEA DATA NOT AVAILABLE **".
+This seems like a lot of work. Why didn't we simply cache the IEA data itself?** Because it's proprietary, and we can't post it to GitHub, even in a binary format. We _can_, however, cache the one-step-downstream summarized objects.
+
+In summary, through this mechanism the data system will produce numerically identical outputs, regardless of whether the proprietary IEA data are present or not. The only difference (but see Note 2 below) will be that some objects will be tagged with an additional comment: "** PRE-BUILT; RAW IEA DATA NOT AVAILABLE **".
 
 You can access the package's prebuilt data via `gcamdata:::PREBUILT_DATA`.
+
+>Note 2: Distributing pre-aggregated data effectively hard-wires the country-to-region mapping; that is, without the proprietary data, users do not have the capability to adjust the country-to-region mapping files (to construct different model regions) or change the mapping from IEA’s sectors and fuels to GCAM’s sectors and fuels.
 
 ## What to do if you change something
 
