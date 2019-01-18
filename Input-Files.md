@@ -28,7 +28,7 @@ All CSV input files should have a header that looks something like this:
 
 You may use "Unit" or "Units"; "Comments" or "Description"; and "Reference", "References", "Source", or "Sources".
 
-**January 2019 note**: the "Column types" header line above is now mandatory, and gives the type (technically, the R _class_) that should be assigned to each column. The most common types are "i"=integer, "n"=numeric, "c"=character (string), and "l"=logical. A full list of supported types can be found [here](https://readr.tidyverse.org/reference/read_delim.html).
+**January 2019 note**: the "Column types" header line above is now mandatory, and gives the type (technically, the R _class_) that should be assigned to each column. The most common types are "i"=integer, "n"=numeric, "c"=character (string), and "l"=logical. A full list of supported types can be found [here](https://readr.tidyverse.org/reference/read_delim.html).  Note that an "admin" (i.e. not exported) function called `add_column_types_header_line` is provided which will guess column types and update CSV files that did not include this metadata (by default: `overwrite = FALSE`) for you.
 
 ### Units
 
