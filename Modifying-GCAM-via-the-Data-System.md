@@ -24,10 +24,10 @@ Example: If you are adding a new single country region, you need to add a row wi
 ## Creating a new input file that requires a new header
 If you are planning to create new xml files and the header you need is not currently listed in `level2_data_names`, then you should:
 
-** Step 1: Add your new header to both `ModelInterface_headers.txt` and `level2_data_names` in the `data-raw/generate_package_data.R` file.**
+**Step 1: Add your new header to both `ModelInterface_headers.txt` and `level2_data_names` in the `data-raw/generate_package_data.R` file.**
 
-** Step 2: Regenerate the package data by sourcing the `data-raw/generate_package_data.R`**
+**Step 2: Regenerate the package data by sourcing the `data-raw/generate_package_data.R`**
 
-** Step 3: Add the code needed to create your xml file.**
+**Step 3: Add the code needed to create your xml file.**
 
 If you try to do Step 3 before Step 2, the `driver()` will fail to run when generating package data.
