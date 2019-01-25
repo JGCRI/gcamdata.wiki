@@ -30,4 +30,4 @@ If you are planning to create new xml files and the header you need is not curre
 
 **Step 3: Add the code needed to create your xml file.**
 
-If you try to do Step 3 before Step 2, the `driver()` will fail to run when generating package data.
+If you try to do Step 3 before Step 2, the `driver()` will fail to run when generating package data. Generating the package data requires internal consistency between the `LEVEL2_DATA_NAMES` that are used in creating CSVs for the XML conversion and the existing package data (i.e., prior to re-building it). For this reason, to change an existing header (e.g., if we change `minicam-energy-input` to `gcam-input`), all instances in the code where the new or modified header(s) is (are) called need to be temporarily removed prior to re-generating package data.
