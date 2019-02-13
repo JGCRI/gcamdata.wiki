@@ -23,6 +23,8 @@ If you add `FLAG_LONG_YEAR_FORM` the test code attempts to reshape your data to 
 When `HISTORICAL_YEARS` and/or `FUTURE_YEARS` are shifted, the tables being joined no longer have matching years. One of the tables is likely unresponsive to the shift or doesn't contain data for the shifted years. You may need to interpolate the data in this table to all years (`approx_fun` will be of use). 
 
 ### Warning: parsing failures when reading in a file
+**WARNING: This Fail is no longer relevant since [#1073](https://github.com/JGCRI/gcamdata/pull/1073) where we explicitly specify column types in the CSV file.  See [Input Files](https://github.com/JGCRI/gcamdata/wiki/Input-Files) for details on how to do this.**
+
 This is a failure of `readr:read_csv`. There's some column(s) that looks like an integer for the first 1000+ rows, but then has decimal places. Whatever that column is, change the first row's value to add a ".0". (Hint: you can highlight multiple cells in Excel and click "increase decimal," which is handy if there are many of them.) This will force `read_csv` to see it as a float, not an integer (it's scanning only the first 1000 lines to determine column types). Or re-sort the file in some way so that a decimal value is that column is within the first 1000 rows. More info if you're interested: https://github.com/tidyverse/readr/issues/645.
 
 ### Error: `get_data` in debug mode after running the driver
