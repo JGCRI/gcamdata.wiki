@@ -66,3 +66,39 @@ This is most often because (i) a particular dataset is created that doesn't, und
 ```
 
 To run under timeshift conditions, for debugging and to examine intermediate products, uncomment the last lines in `constants.R`.
+
+### Can not update package data due to circular failures
+
+When modifying `gcamdata` in a way that requires [updating / adding a new "Header"](https://github.com/JGCRI/gcamdata/wiki/Modifying-GCAM-via-the-Data-System#creating-a-new-input-file-that-requires-a-new-header) or potentially merging two branches which have each done this you may run into a "Circular Fail".  Where you need to update the package data to reflect the updated `LEVEL2_DATA_NAMES` to be able to run the `driver()` without error however you can not `source("data/generate_package_data.R)` because in there are calls to the `driver()` to update `GCAM_DATA_MAP` and [PREBUILT_DATA](https://github.com/JGCRI/gcamdata/wiki/Proprietary-and-prebuilt-data#what-to-do-if-you-change-something).  In principal we should be able to decouple updating each of these data thus eliminating the circular logic.  However in the meantime the following steps should successfully work around the problem:
+1) Comment out the `driver()` calls to update `GCAM_DATA_MAP` and `PREBUILT_DATA`:
+```
+GCAM_DATA_MAP <- driver(return_data_map_only = TRUE)
+
+PREBUILT_DATA <- driver(write_outputs = FALSE,
+                        write_xml = FALSE,
+                        return_data_names = c(
+                          # outputs of module_energy_LA101.en_bal_IEA
+                          "L101.en_bal_EJ_R_Si_Fi_Yh_full",
+                          "L101.en_bal_EJ_ctry_Si_Fi_Yh_full",
+                          "L101.in_EJ_ctry_trn_Fi_Yh",
+                          "L101.in_EJ_ctry_bld_Fi_Yh",
+
+                          # output of module_energy_LA111.rsrc_fos_Prod
+                          "L111.RsrcCurves_EJ_R_Ffos",
+
+                          # output of module_energy_LA118.hydro
+                          "L118.out_EJ_R_elec_hydro_Yfut",
+
+                          # outputs of module_energy_LA121.oil
+                          "L121.in_EJ_R_unoil_F_Yh",
+                          "L121.in_EJ_R_TPES_crude_Yh",
+                          "L121.in_EJ_R_TPES_unoil_Yh"
+                        ))
+```
+2) Instead set them to the previously calculated values:
+```
+GCAM_DATA_MAP <- gcamdata:::GCAM_DATA_MAP
+PREBUILT_DATA <- gcamdata:::PREBUILT_DATA
+```
+3) Run `source("data/generate_package_data.R)` which will then update `LEVEL2_DATA_NAMES` and leave the others as they were before.
+4) Remove the statements from Step 2 and un-comment the calls from Step 1 then `source("data/generate_package_data.R)` to fully update all the package data.
