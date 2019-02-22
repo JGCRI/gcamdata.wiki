@@ -69,7 +69,7 @@ To run under timeshift conditions, for debugging and to examine intermediate pro
 
 ### Can not update package data due to circular failures
 
-When modifying `gcamdata` in a way that requires [updating / adding a new "Header"](https://github.com/JGCRI/gcamdata/wiki/Modifying-GCAM-via-the-Data-System#creating-a-new-input-file-that-requires-a-new-header) or potentially merging two branches which have each done this you may run into a "Circular Fail".  Where you need to update the package data to reflect the updated `LEVEL2_DATA_NAMES` to be able to run the `driver()` without error however you can not `source("data/generate_package_data.R)` because in there are calls to the `driver()` to update `GCAM_DATA_MAP` and [PREBUILT_DATA](https://github.com/JGCRI/gcamdata/wiki/Proprietary-and-prebuilt-data#what-to-do-if-you-change-something).  In principal we should be able to decouple updating each of these data thus eliminating the circular logic.  However in the meantime the following steps should successfully work around the problem:
+When modifying `gcamdata` in a way that requires [updating / adding a new "Header"](https://github.com/JGCRI/gcamdata/wiki/Modifying-GCAM-via-the-Data-System#creating-a-new-input-file-that-requires-a-new-header) or potentially merging two branches which have each done this you may run into a "Circular Fail".  Where you need to update the package data to reflect the updated `LEVEL2_DATA_NAMES` to be able to run the `driver()` without error however you can not `source("data-raw/generate_package_data.R)` because in there are calls to the `driver()` to update `GCAM_DATA_MAP` and [PREBUILT_DATA](https://github.com/JGCRI/gcamdata/wiki/Proprietary-and-prebuilt-data#what-to-do-if-you-change-something).  In principal we should be able to decouple updating each of these data thus eliminating the circular logic.  However in the meantime the following steps should successfully work around the problem:
 1) Comment out the `driver()` calls to update `GCAM_DATA_MAP` and `PREBUILT_DATA`:
 ```
 GCAM_DATA_MAP <- driver(return_data_map_only = TRUE)
@@ -100,5 +100,5 @@ PREBUILT_DATA <- driver(write_outputs = FALSE,
 GCAM_DATA_MAP <- gcamdata:::GCAM_DATA_MAP
 PREBUILT_DATA <- gcamdata:::PREBUILT_DATA
 ```
-3) Run `source("data/generate_package_data.R)` which will then update `LEVEL2_DATA_NAMES` and leave the others as they were before.
-4) Remove the statements from Step 2 and un-comment the calls from Step 1 then `source("data/generate_package_data.R)` to fully update all the package data.
+3) Run `source("data-raw/generate_package_data.R)` which will then update `LEVEL2_DATA_NAMES` and leave the others as they were before.
+4) Remove the statements from Step 2 and un-comment the calls from Step 1 then `source("data-raw/generate_package_data.R)` to fully update all the package data.
