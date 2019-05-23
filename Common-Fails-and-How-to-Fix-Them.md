@@ -102,3 +102,9 @@ PREBUILT_DATA <- gcamdata:::PREBUILT_DATA
 ```
 3) Run `source("data-raw/generate_package_data.R)` which will then update `LEVEL2_DATA_NAMES` and leave the others as they were before.
 4) Remove the statements from Step 2 and un-comment the calls from Step 1 then `source("data-raw/generate_package_data.R)` to fully update all the package data.
+
+### Does not produce correct XMLs if multiple instances of gcamdata are on a system
+
+We have encountered a situation where the library runs (from within RStudio after opening `gcamdata.Rproj`), XMLs are built in xml directory, but the XMLs do not reflect the underlying data. This can occur if there is more than one instance of gcamdata built on a system. Evidently the system can sometime read data from a previously installed location instead of the location in which the system is run.
+
+To solve this problem use `devtools::load_all()`, rebuild and document (under the more menu in upper left). Running  `driver()` should now result in XMLs that reflect the data in the same directory path as  `gcamdata.Rproj`.
