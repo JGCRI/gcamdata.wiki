@@ -8,6 +8,8 @@ ACS checked out branch, had same issue (PC). Determined it was the `order_by = y
 
 ###  GCAM_DATA_MAP precursors doesn't match.  Rerun generate_package_data to update.
 
+###  Conflicting files: "R/sysdata.rda". Rerun generate_package_data to update.
+
 The `gcamdata` package needs to know about the relationship of data objects and chunks to each other, so that it can provide tracing and graphing services to the user. But this information is only available _after_ the entire data system is run, which is expensive and slow. As a workaround, the package keeps an internal data object (it's just a data frame) named `GCAM_DATA_MAP` that records all this information. If you make changes to the data system--to precursors, data flow, output names, etc.--then what the data system _actually produces_ gets out of sync with `GCAM_DATA_MAP`. In this case, Travis will throw the (relatively informative) error above. All you need to do is `source("data/generate_package_data.R)` and commit the new `GCAM_DATA_MAP` object.
 
 ### Failure: matches old data system output (@test_oldnew.R#XX) ----------------- length(oldf) == 1 isn't true. Either zero, or multiple, comparison datasets found for XXXX.csv
