@@ -103,7 +103,9 @@ GCAM_DATA_MAP <- gcamdata:::GCAM_DATA_MAP
 PREBUILT_DATA <- gcamdata:::PREBUILT_DATA
 ```
 3) Run `source("data-raw/generate_package_data.R)` which will then update `LEVEL2_DATA_NAMES` and leave the others as they were before.
-4) Remove the statements from Step 2 and un-comment the calls from Step 1 then `source("data-raw/generate_package_data.R)` to fully update all the package data.
+4) Reload / re-install `gcamdata`
+5) Remove the statements from Step 2 and un-comment the calls from Step 1 then `source("data-raw/generate_package_data.R)` to fully update all the package data.
+6) Don't forget to reload / re-install `gcamdata` once more to get this fully updated package data for when you try to run the `driver()` next.
 
 ### Does not produce correct XMLs if multiple instances of gcamdata are on a system
 
