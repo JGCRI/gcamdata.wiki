@@ -71,5 +71,5 @@ World,INDPROD,Hard coal (if no detail),, ...
 
 4. Save it using GZ compression with the following filename: `IEA_EnergyBalances_2019.csv.gz`, and place it in the following folder in the gcamdata package: `inst/extdata/energy/`
 
-NOTE: NEVER use Excel to clean the csv. Excel can only open part of the file, and the rest will be missing. If you use a PC, do not use Notepad (it take 3 minutes per operation). Instead, use another, more powerful editor, like Sublime text editor.
+NOTE: NEVER use Excel to clean the csv. Excel can only open part of the file, and the rest will be missing. If you use a PC, do not use Notepad (it takes 3 minutes per operation). Instead, use another, more powerful editor, like Sublime text editor.
 
