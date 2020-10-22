@@ -3,7 +3,7 @@
 Adding a new region to GCAM is fairly easy and only requires changing a few `csv` files. Note that you will need to start from the raw IEA data (not the pre-built data that comes with the `gcamdata` package) as this needs to be re-aggregated.
 
 **Step 1: Ensure you have the IEA data available.**
-* Copy `en_OECD.csv` and `en_nonOECD.csv` into the `inst/extdata/energy` folder.
+* Copy `IEA_EnergyBalances_2019.csv` into the `inst/extdata/energy` folder.
 
 **Step 2: Add the region to the GCAM region files.**
 * Update the `GCAM_region_ID` column of the `iso_GCAM_regID.csv` file in `inst/extdata/common` folder. 
@@ -18,6 +18,7 @@ Example: If you are adding a new single country region, you would simply add `33
 3. `extdata/emissions/A_regions.csv`
 4. `extdata/energy/A23.subsector_interp_R.csv`
 5. `extdata/energy/A_regions.csv`
+6. `extdata/energy/offshore_wind_potential_scaler.csv`
 
 Example: If you are adding a new single country region, you need to add a row with `33` in the `GCAM_region_ID` column and fill in the necessary information in all other columns for all of these files.
 
