@@ -12,10 +12,10 @@ Similarly, if you are using driver_drake you can do
 
 which also saves the inputs to `all_data`. 
 
-Additionally, we have provided a utility method `load_from_cache()` for returning input or output data in the same format as data returned from `driver(stop_before = "module_emissions_L121.nonco2_awb_R_S_T_Y")`, which looks like 
+We have also provided a utility method `load_from_cache()` for returning input or output data in the same format as data returned from `driver(stop_before = "module_emissions_L121.nonco2_awb_R_S_T_Y")`, which looks like 
 
 `all_data <- load_from_cache(inputs_of("module_emissions_L121.nonco2_awb_R_S_T_Y"))`
 
 We recommend using this utility rather than using drake::readd directly.
 
-Additionally, remember to reload the package with `devtools::load_all()` after making any changes. 
+Additionally, you likely will need to load the package with `devtools::load_all()` so that all necessary functions are available at the command line. Remember to reload after making changes.  
