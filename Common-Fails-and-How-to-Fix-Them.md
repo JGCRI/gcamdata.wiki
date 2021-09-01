@@ -44,8 +44,12 @@ L270.CreditInput_elec %>%
   # data such as title!
   L2233.DeleteCreditInput_elec
 ```
+To fix this, add ```strip_attributes = TRUE ``` when loading required inputs with ```get_data()```:
+```
+L270.CreditInput_elec <- get_data(all_data, "L270.CreditInput_elec", strip_attributes = TRUE)
+```
 
-A work around is to force it to make a copy.  The simplest way is to include a call to `mutate` in the pipeline, even if it doesn't actually modify anything:
+Another work around is to force it to make a copy.  The simplest way is to include a call to `mutate` in the pipeline, even if it doesn't actually modify anything:
 ```
 L270.CreditInput_elec %>%
   # a mutate will force a copy and drop meta data from L270.CreditInput_elec
