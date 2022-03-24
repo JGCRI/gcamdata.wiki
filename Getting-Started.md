@@ -1,12 +1,3 @@
-
-### Open a GitHub account
-
-...if you don't have one already. You can open an account [here](https://github.com/join). Then email Ben, Kate, or Robert and ask to be added to the `dsr` team on JGCRI.
-
-### Install the GitHub desktop client
-
-This can be downloaded [here](https://desktop.github.com).
-
 ### Install RStudio
 
 The easiest environment for most people to use; it can be downloaded [here](https://www.rstudio.com/products/rstudio/download/). If you already have R installed, it needs to be version 3.2 or higher.
